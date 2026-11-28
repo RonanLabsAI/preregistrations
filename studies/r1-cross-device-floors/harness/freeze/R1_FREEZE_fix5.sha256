@@ -1,0 +1,4 @@
+# stage fix5 2026-11-28 13:21:14 PST reason: Deviation 5: BI breakable-graph expectation follows vLLM's per-device tuned-table rule
+c1ede942a7b183743545b1cdc622733611a1488316e0ebb8d46adf3b673055c1  preregs/2026-11-28-r1-floors.md
+15f62eaeb66cee3545e73d0c048358f434703ebf6fcbd1fd0582e1c7eef13312  scripts/r1/r1_offline.py
+8ae25e3529f518008bcee3f4a8ba21591615d8c57371b8c7a1de26cb4011b745  tests/test_r1_offline_meta.py
