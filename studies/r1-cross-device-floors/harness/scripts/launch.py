@@ -145,7 +145,7 @@ MAX_MODEL_LEN = 8192
 # fix10: vLLM's default startup gate (0.92 of device memory free) cannot pass on the GB10, whose unified memory also
 # holds the standing Ollama residents (fleet claim gpu-routing-names). The KV pool is fixed by NUM_GPU_BLOCKS on every
 # device, so this changes only the startup check, not the computation. Other devices keep vLLM's default.
-GPU_MEMORY_UTILIZATION = {"gb10": 0.40}
+GPU_MEMORY_UTILIZATION = {"gb10": 0.40, "rtx5080": 0.80}  # fix13: the 16 GB RTX 5080 also drives the desktop
 
 
 def docker_run_cmd(device, inner_cmd, dry_run=False, image_digest=None):
@@ -209,8 +209,10 @@ def native_run_cmd(device, inner_cmd, image_digest=""):
     return f"cd {nat['lab_root']} && . {nat['venv']}/bin/activate && env {env} bash -c {shlex.quote(inner_cmd)}"
 
 
-NATIVE_BUILD_ID_CMD = ("python -c \"import vllm, torch; print('wheel:vllm=' + vllm.__version__ + ';torch=' + "
-                       "torch.__version__ + ';cuda=' + str(torch.version.cuda))\"")
+NATIVE_BUILD_ID_CMD = ("python -c \"import vllm, torch, flashinfer, importlib.metadata as m; print('wheel:vllm=' + "
+                       "vllm.__version__ + ';torch=' + torch.__version__ + ';cuda=' + str(torch.version.cuda) + "
+                       "';flashinfer=' + flashinfer.__version__ + ';flashinfer-jit-cache=' + "
+                       "m.version('flashinfer-jit-cache'))\"")  # fix13: jit-cache package stated
 
 
 def shell_cmd(cmd: list[str]) -> str:

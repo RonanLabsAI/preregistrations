@@ -1,0 +1,4 @@
+# stage fix13 2026-11-29 10:01:50 PST reason: Deviation 7
+ce3be19d5573eb8787aa433f723c893a6a29ecce0af7092e71d872906f42faca  preregs/2026-11-28-r1-floors.md
+3a00abbeaca8556b9a18cc6599dc01b176a20d0a695054a8de3ad893df90eb48  scripts/r1/launch.py
+8ac6852f2dcbc816ca51a6bb61861b2ebdce0525ae349753163e7a4d5520f845  tests/test_r1_plan_launch.py
