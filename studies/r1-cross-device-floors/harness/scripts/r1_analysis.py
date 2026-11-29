@@ -335,13 +335,20 @@ def load_run(run_dir: Path, items_by_id: dict) -> list:
     Any generated item with no score in scores.json aborts (ValueError listing the
     ids); a missing score is never defaulted to 0.
     """
-    scores = {}
-    sp = Path(run_dir) / "scores.json"
-    if sp.exists():
-        data = json.loads(sp.read_text())
-        for bench, e in (data.get("benchmarks") or {}).items():
-            for i, c in zip(e.get("ids", []), e.get("correct", [])):
-                scores[i] = (bench, float(c))
+    def _scores_at(d):
+        out = {}
+        sp = Path(d) / "scores.json"
+        if sp.exists():
+            data = json.loads(sp.read_text())
+            for bench, e in (data.get("benchmarks") or {}).items():
+                for i, c in zip(e.get("ids", []), e.get("correct", [])):
+                    out[i] = (bench, float(c))
+        return out
+    # same-process runs are scored per pass (pass1/scores.json, pass2/scores.json); others at the run root
+    pass_scores = {"__root__": _scores_at(run_dir)}
+    for pd in sorted(Path(run_dir).glob("pass*")):
+        if pd.is_dir():
+            pass_scores[pd.name] = _scores_at(pd)
     recs, missing = [], []
     run_dir = Path(run_dir)
     files = sorted(run_dir.glob("pass*/gen/**/*.jsonl")) + sorted(run_dir.glob("gen/**/*.jsonl"))
@@ -352,6 +359,7 @@ def load_run(run_dir: Path, items_by_id: dict) -> list:
             if not line.strip():
                 continue
             g = json.loads(line)
+            scores = (pass_scores.get(pass_label) if rel and rel[0].startswith("pass") else None) or pass_scores["__root__"]
             if g["id"] not in scores:
                 if g["id"] not in missing:
                     missing.append(g["id"])

@@ -78,6 +78,17 @@ def image_digest_cmd(image: str) -> list[str]:
     """Host command that resolves the pinned image's repo digest (C3)."""
     return ["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", image]
 
+def fetch_native_build_id(host: str, device: str) -> str:
+    """Build identity of a native (venv) device: vllm/torch/cuda versions from the pinned wheel's venv."""
+    nat = L.NATIVE_DEVICES[device]
+    r = subprocess.run(["ssh", host, f". {nat['venv']}/bin/activate && {L.NATIVE_BUILD_ID_CMD}"],
+                       capture_output=True, text=True)
+    out = [x for x in (r.stdout or "").splitlines() if x.startswith("wheel:")]
+    if r.returncode != 0 or not out:
+        raise RuntimeError(f"could not resolve the native build id on {host} (rc={r.returncode})")
+    return out[-1].strip()
+
+
 def fetch_image_digest(host: str, image: str = None) -> str:
     """Repo digest of `image` on the device host, via ssh. Raises on failure/empty."""
     image = image or L.PIN_IMAGE
@@ -89,25 +100,31 @@ def fetch_image_digest(host: str, image: str = None) -> str:
         raise RuntimeError(f"could not resolve image digest for {image} on {host} (rc={r.returncode})")
     return digest
 
-def select_runs(plan: dict, device: str, arms=None) -> list[dict]:
+def select_runs(plan: dict, device: str, arms=None, mode=None) -> list[dict]:
     want = tuple(arms) if arms else OFFLINE_ARMS
     bad = [x for x in want if x not in OFFLINE_ARMS]
     if bad:
         raise SystemExit(f"queue.py runs offline arms only {OFFLINE_ARMS}; not {bad}")
-    return [r for r in plan["runs"] if r["device"] == device and r["arm"] in want]
+    # fix11 (Deviation 6): --mode splits one device's runs across two boards by batch-invariance mode, so every
+    # within-device pair of a mode stays on one board.
+    return [r for r in plan["runs"] if r["device"] == device and r["arm"] in want
+            and (mode is None or r["mode"] == mode)]
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", required=True); ap.add_argument("--arm", action="append")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--mode", choices=["default", "bi"], help="fix11: only this mode's runs (board split)")
+    ap.add_argument("--log-tag", default="", help="fix11: events log suffix, e.g. spark2")
     a = ap.parse_args(argv)
     host = os.environ[f"R1_HOST_{a.device.upper()}"]
-    runs = select_runs(L.build_plan(), a.device, a.arm)
-    ev = ROOT / "logs/r1" / f"{a.device}.events.log"; ev.parent.mkdir(parents=True, exist_ok=True)
+    runs = select_runs(L.build_plan(), a.device, a.arm, a.mode)
+    ev = ROOT / "logs/r1" / (f"{a.device}-{a.log_tag}.events.log" if a.log_tag else f"{a.device}.events.log")
+    ev.parent.mkdir(parents=True, exist_ok=True)
     def log(msg):
         line = time.strftime("%Y-%m-%d %H:%M:%S UTC ", time.gmtime()) + msg
         print(line, flush=True); ev.open("a").write(line + "\n")
-    log(f"QUEUE {a.device} {len(runs)} runs arms={a.arm or 'all offline'}")
+    log(f"QUEUE {a.device} {len(runs)} runs arms={a.arm or 'all offline'} mode={a.mode or 'all'} host={host}")
     for r in runs:
         retried = False
         while True:
@@ -127,10 +144,12 @@ def main(argv=None) -> int:
                 cmd = L.shell_cmd(L.docker_run_cmd(a.device, L.offline_inner(r)))
                 print(cmd); break
             try:
-                digest = fetch_image_digest(host)  # before each run, on the device host
+                digest = (fetch_native_build_id(host, a.device) if a.device in L.NATIVE_DEVICES
+                          else fetch_image_digest(host))  # before each run, on the device host
             except Exception as e:
                 log(f"FAIL {r['run_id']} image digest: {e}"); return 1
-            cmd = L.shell_cmd(L.docker_run_cmd(a.device, L.offline_inner(r), image_digest=digest))
+            cmd = (L.native_run_cmd(a.device, L.offline_inner(r), image_digest=digest) if a.device in L.NATIVE_DEVICES
+                   else L.shell_cmd(L.docker_run_cmd(a.device, L.offline_inner(r), image_digest=digest)))
             log(f"START {r['run_id']}"); t0 = time.time()
             rc = subprocess.run(["ssh", host, cmd]).returncode
             after = fetch_run_meta(host, r["run_id"])
