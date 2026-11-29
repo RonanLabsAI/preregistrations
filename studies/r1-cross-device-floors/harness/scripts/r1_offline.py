@@ -93,7 +93,21 @@ def assert_no_tuned_config(info: dict):
     if info.get("tuned_config_in_effect"):
         raise RuntimeError(f"tuned config in effect (vLLM #70406 overrides BI): {info.get('tuned_config_lines')}")
 
-def expected_cudagraph_pair(mode) -> tuple:
+def bi_tuned_family():
+    """(family, present): vLLM's tuned batch-invariant matmul tile family for this GPU and whether the pin ships a
+    table for it. At the pin vLLM auto-enables breakable CUDA graphs under VLLM_BATCH_INVARIANT only when a table
+    exists (vllm/config/vllm.py _uses_breakable_cudagraph_for_batch_invariance); e.g. sm12x has one, the GB300 does not
+    (Deviation 5). Lazy vllm import; (None, None) outside the container."""
+    try:
+        from vllm.model_executor.determinism import batch_invariant_configs as bi
+        from vllm.platforms import current_platform
+        fam = bi._get_tuned_matmul_arch_family(current_platform.get_device_capability())  # vLLM's DeviceCapability
+        return fam, bool(fam is not None and fam in bi._BATCH_INVARIANT_MATMUL_TUNED_CONFIGS)
+    except Exception:
+        return None, None
+
+
+def expected_cudagraph_pair(mode, tuned_family_present=True) -> tuple:
     """Expected read-back (cudagraph_mode, breakable) per mode at pin 3f1bcfd8.
 
     Source (gh api, vllm/config/compilation.py): cudagraph_mode v1 default is
@@ -102,7 +116,9 @@ def expected_cudagraph_pair(mode) -> tuple:
     auto-enabled under VLLM_BATCH_INVARIANT (vllm/config/vllm.py
     _maybe_enable_breakable_cudagraph). Live smoke: bi -> breakable True.
     """
-    return ("FULL_AND_PIECEWISE", True) if mode == "bi" else ("FULL_AND_PIECEWISE", False)
+    if mode == "bi":
+        return ("FULL_AND_PIECEWISE", bool(tuned_family_present))  # Deviation 5: vLLM's own per-device rule
+    return ("FULL_AND_PIECEWISE", False)
 
 def declared_cuda_graph_mode(mode) -> str:
     """Expected cudagraph_mode read-back (kept name for callers; no longer a log label)."""
@@ -147,8 +163,8 @@ def expected_engine_config(num_gpu_blocks=None, attention_backend=None, max_mode
                            max_num_seqs=32, max_num_batched_tokens=8192,
                            block_size=BLOCK_SIZE, kv_cache_dtype=KV_CACHE_DTYPE,
                            enable_prefix_caching=False, mode="default",
-                           enable_chunked_prefill=True) -> dict:
-    cg_mode, breakable = expected_cudagraph_pair(mode)
+                           enable_chunked_prefill=True, tuned_family_present=True) -> dict:
+    cg_mode, breakable = expected_cudagraph_pair(mode, tuned_family_present)
     return {"block_size": int(block_size), "num_gpu_blocks": num_gpu_blocks,
             "kv_cache_dtype": kv_cache_dtype, "max_num_seqs": int(max_num_seqs),
             "max_num_batched_tokens": int(max_num_batched_tokens), "max_model_len": max_model_len,
@@ -397,7 +413,19 @@ def run(args) -> dict:
     llm = LLM(**engine_kwargs)
     # Scheduler identity (B2): read back the resolved config; abort (run_meta with
     # "aborted", non-zero exit via the raise) if any requested value differs.
-    expected = expected_engine_config(num_gpu_blocks=args.num_gpu_blocks,
+    tuned_family, tuned_table = bi_tuned_family()
+    # vLLM's own decision (family table AND this model's matmul shapes in it), asked of the engine's config:
+    try:
+        tuned_present = bool(llm.llm_engine.vllm_config._uses_breakable_cudagraph_for_batch_invariance()) \
+            if args.mode == "bi" else False
+    except Exception:
+        tuned_present = None
+    partial_meta["bi_tuned_matmul_family"] = {"family": tuned_family, "table_present": tuned_table,
+                                              "vllm_uses_breakable_for_bi": tuned_present}
+    if args.mode == "bi" and tuned_present is None:
+        _write_aborted(out_dir, partial_meta, RuntimeError("could not read vLLM's batch-invariant breakable decision"))
+        raise RuntimeError("could not read vLLM's batch-invariant breakable decision")
+    expected = expected_engine_config(num_gpu_blocks=args.num_gpu_blocks, tuned_family_present=bool(tuned_present),
                                       attention_backend=args.attention_backend,
                                       max_model_len=args.max_model_len,
                                       max_num_seqs=args.max_num_seqs,
@@ -482,7 +510,8 @@ def run(args) -> dict:
                 "image_digest": os.environ.get("R1_IMAGE_DIGEST", ""),
                 "platform_arch": _platform.machine(), "arch": _platform.machine(),
                 "declared_cuda_graph_mode": declared_cuda_graph_mode(args.mode),
-                "expected_cudagraph_pair": list(expected_cudagraph_pair(args.mode)),
+                "expected_cudagraph_pair": list(expected_cudagraph_pair(args.mode, bool(tuned_present))),
+                "bi_tuned_matmul_family": partial_meta["bi_tuned_matmul_family"],
                 "cudagraph_mode_readback": actual_config.get("cudagraph_mode"),
                 "breakable_cudagraph_readback": actual_config.get("breakable_cudagraph"),
                 "env_vars_set": {**env_for_mode(args.mode, args.attention_backend), **cache_env},

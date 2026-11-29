@@ -1,0 +1,3 @@
+# stage fix6 2026-11-28 13:23:43 PST reason: Deviation 5 implementation: tuned-family lookup via vLLM DeviceCapability
+f6cac06ec42a392e09a09ef9d50955c469724b2ab36aca3a75279547c126d3fd  preregs/2026-11-28-r1-floors.md
+4f784f62ec540a2fb7c751876334a96b346d1172f4d0ae5e13660802601f94e9  scripts/r1/r1_offline.py
