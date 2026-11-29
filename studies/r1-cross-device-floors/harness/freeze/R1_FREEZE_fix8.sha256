@@ -1,0 +1,5 @@
+# stage fix8 2026-11-28 14:16:54 PST reason: native venv launch path for the RTX 5080 (stratum W)
+d0a6c6edfec126281901deb8be686c27a0d7942b7de04084d3cbedaa8dbe9bc1  preregs/2026-11-28-r1-floors.md
+826fc1419820faed0d777aac2ef651443a64f9f481c69970bd5bbd57eb94840d  scripts/r1/launch.py
+1f3247bab1ad302e32c68f41a730ef1ed3d9bef7cb7b8ac3b2ba836a7f07e9ef  scripts/r1/r1_queue.py
+58aa3b310edd46695e48e3bc9c26ded6ef06c56f49673e63eaaec80fc087a4fd  tests/test_r1_queue.py

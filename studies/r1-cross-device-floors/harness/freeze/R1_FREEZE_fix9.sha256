@@ -1,0 +1,4 @@
+# stage fix9 2026-11-28 20:03:10 PST reason: analysis reads per-pass scores for same-process runs
+5a722e622f5c464749c93e9e6ce46865bdf6408677ddbd07ab82fa5ba358f118  preregs/2026-11-28-r1-floors.md
+7083031399cd0b6247ec5f4d2ca674e509164879f26800221ef42651628b66c9  scripts/r1/r1_analysis.py
+3127b801176ae229de6e5faff626d632000bced4b1196417c520cc471526cc80  tests/test_r1_analysis.py

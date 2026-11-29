@@ -122,11 +122,30 @@ def _env(name):
     return v
 
 MODEL_PATHS = {Q4B: "/models/hf/Qwen__Qwen3-4B-Instruct-2507", Q17: "/models/hf/Qwen__Qwen3-1.7B"}
+# Devices without Docker run the same pinned vLLM wheel natively in a venv (RTX 5080 under WSL2; card Deviation 1:
+# stratum W). Their model root and lab root differ from the container's.
+NATIVE_DEVICES = {"rtx5080": {"lab_root": "$HOME/r1", "model_root": "$HOME/r1/models", "venv": "$HOME/r1/.venv-vllm"}}
+
+
+def _model_path(run):
+    nat = NATIVE_DEVICES.get(run["device"])
+    if nat:
+        return MODEL_PATHS[run["model"]].replace("/models/hf", nat["model_root"])
+    return MODEL_PATHS[run["model"]]
+
+
+def _lab_root(run):
+    nat = NATIVE_DEVICES.get(run["device"])
+    return nat["lab_root"] if nat else "/r1"
 CHAT_KWARGS = {Q4B: {}, Q17: {"enable_thinking": False}}  # Qwen3-4B-Instruct-2507 has no thinking mode
 PIN_IMAGE = "vllm/vllm-openai:nightly-3f1bcfd82bb2e93fcd364fc7a5491718453a77e2"  # configs/r1/pin.md
 ATTENTION_BACKEND = "FLASH_ATTN"  # what vLLM selects on the RTX PRO 6000 at the pin; forced on every device
 NUM_GPU_BLOCKS = 2048  # 32,768 KV tokens: fits a 16 GB RTX 5080 with Qwen3-4B; identical on every device
 MAX_MODEL_LEN = 8192
+# fix10: vLLM's default startup gate (0.92 of device memory free) cannot pass on the GB10, whose unified memory also
+# holds the standing Ollama residents (fleet claim gpu-routing-names). The KV pool is fixed by NUM_GPU_BLOCKS on every
+# device, so this changes only the startup check, not the computation. Other devices keep vLLM's default.
+GPU_MEMORY_UTILIZATION = {"gb10": 0.40}
 
 
 def docker_run_cmd(device, inner_cmd, dry_run=False, image_digest=None):
@@ -151,8 +170,8 @@ def docker_run_cmd(device, inner_cmd, dry_run=False, image_digest=None):
 
 def offline_cmd(run: dict) -> list[str]:
     out = f"results/r1/{run['run_id']}"
-    cache_dir = f"/r1/results/r1-cache/{run['device']}-{run['model']}-{run['mode']}"  # warm cache per device x model x mode
-    cmd = ["python3", "-u", "scripts/r1/r1_offline.py", "--model", MODEL_PATHS[run["model"]],
+    cache_dir = f"{_lab_root(run)}/results/r1-cache/{run['device']}-{run['model']}-{run['mode']}"  # warm cache per device x model x mode
+    cmd = ["python3", "-u", "scripts/r1/r1_offline.py", "--model", _model_path(run),
            "--items", run["items"], "--out", out, "--run-id", run["run_id"],
            "--mode", run["mode"], "--passes", str(run["passes"]), "--order-seed", str(run["order_seed"]),
            "--max-tokens", str(run.get("max_tokens", 4096)),
@@ -162,6 +181,8 @@ def offline_cmd(run: dict) -> list[str]:
            "--attention-backend", ATTENTION_BACKEND,
            "--cache", run.get("cache", "warm"), "--cache-dir", cache_dir,
            "--chat-template-kwargs", "'" + json.dumps(CHAT_KWARGS[run["model"]]) + "'"]
+    if run["device"] in GPU_MEMORY_UTILIZATION:
+        cmd += ["--gpu-memory-utilization", str(GPU_MEMORY_UTILIZATION[run["device"]])]
     if run.get("caps"):
         cmd += ["--caps-json", "'" + json.dumps(run["caps"]) + "'"]
     if run.get("logprobs"):
@@ -177,6 +198,19 @@ def offline_inner(run: dict) -> str:
     """Shell string run inside the container: make the run dir, run, keep the engine log (parsed into run_meta)."""
     out = f"results/r1/{run['run_id']}"
     return f"mkdir -p {out} && " + " ".join(offline_cmd(run)) + f" > {out}/engine.log 2>&1"
+
+
+def native_run_cmd(device, inner_cmd, image_digest=""):
+    """Shell string for a device without Docker: the pinned wheel's venv, the device's GPU 0, same env gates as the
+    container (TF32 override off, offline hub, build identity in R1_IMAGE_DIGEST)."""
+    import shlex
+    nat = NATIVE_DEVICES[device]
+    env = f"CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 NVIDIA_TF32_OVERRIDE=0 R1_IMAGE_DIGEST={shlex.quote(image_digest)}"
+    return f"cd {nat['lab_root']} && . {nat['venv']}/bin/activate && env {env} bash -c {shlex.quote(inner_cmd)}"
+
+
+NATIVE_BUILD_ID_CMD = ("python -c \"import vllm, torch; print('wheel:vllm=' + vllm.__version__ + ';torch=' + "
+                       "torch.__version__ + ';cuda=' + str(torch.version.cuda))\"")
 
 
 def shell_cmd(cmd: list[str]) -> str:

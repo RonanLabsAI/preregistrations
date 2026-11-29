@@ -20,7 +20,7 @@ KV_CACHE_DTYPE = "bfloat16"
 
 def build_engine_kwargs(model, mode="default", num_gpu_blocks=None, attention_backend=None,
                         max_num_seqs=32, max_num_batched_tokens=8192, max_model_len=None,
-                        block_size=BLOCK_SIZE, kv_cache_dtype=KV_CACHE_DTYPE):
+                        block_size=BLOCK_SIZE, kv_cache_dtype=KV_CACHE_DTYPE, gpu_memory_utilization=None):
     kw = {"model": str(model), "enable_chunked_prefill": True, "enable_prefix_caching": False,
           "dtype": "bfloat16", "kv_cache_dtype": kv_cache_dtype, "block_size": int(block_size), "seed": 0,
           "max_num_seqs": max_num_seqs, "max_num_batched_tokens": max_num_batched_tokens,
@@ -31,6 +31,8 @@ def build_engine_kwargs(model, mode="default", num_gpu_blocks=None, attention_ba
         kw["attention_config"] = {"backend": attention_backend}
     if max_model_len:
         kw["max_model_len"] = int(max_model_len)
+    if gpu_memory_utilization is not None:  # fix10: startup memory gate only; the KV pool is fixed by the override
+        kw["gpu_memory_utilization"] = float(gpu_memory_utilization)
     return kw
 
 def env_for_mode(mode, attention_backend=None):
@@ -409,7 +411,7 @@ def run(args) -> dict:
     by_id = {it["id"]: it for it in items}
     engine_kwargs = build_engine_kwargs(args.model, args.mode, args.num_gpu_blocks,
                                         args.attention_backend, args.max_num_seqs, args.max_num_batched_tokens,
-                                        args.max_model_len)
+                                        args.max_model_len, gpu_memory_utilization=args.gpu_memory_utilization)
     llm = LLM(**engine_kwargs)
     # Scheduler identity (B2): read back the resolved config; abort (run_meta with
     # "aborted", non-zero exit via the raise) if any requested value differs.
@@ -539,6 +541,8 @@ def build_parser():
     ap.add_argument("--max-num-batched-tokens", type=int, default=8192)
     ap.add_argument("--max-model-len", type=int, default=8192)  # paper 2 serving: prompt + 4,096 new tokens
     ap.add_argument("--attention-backend")
+    ap.add_argument("--gpu-memory-utilization", type=float, default=None,
+                    help="fix10: per-device startup memory gate (GB10 shares unified memory with resident services)")
     ap.add_argument("--cache", choices=["cold", "warm"], default="warm")
     ap.add_argument("--cache-dir", default="")
     ap.add_argument("--ids-file", default="", help="keep only these item ids from --items (file order kept)")

@@ -1,0 +1,10 @@
+# stage fix10 2026-11-29 09:46:17 PST reason: Deviation 6 item 1
+ea39fa902a0bf996dd65a71d2ddc9a06b3f064c5de25459c73689ffe13adfbbc  preregs/2026-11-28-r1-floors.md
+8ef57b6e2b5ff30652723a64e335663c292665ddcabcde0ffeb81ddf55f95417  scripts/r1/launch.py
+30a19eb3ed92c29b909a3f7691f28f5350c3ef4972788787260def437ee412ea  scripts/r1/r1_offline.py
+626a1e3aedb064796c8b6c747563be53abc677560b700daa86e9878d1d48a03d  scripts/r1/r1_queue.py
+3701532bc41e0d91b8a462a56bddfdaf7cf4faa79b5385d9ecf95c038d3151ae  scripts/r1/r1_screen.py
+9544e475f8d173e8f34a8f96766f9f29bedf1c7dc12a7993af36086b162ec53c  tests/test_r1_offline_meta.py
+461bf871449d401370d15c3ee4be325185187227648345526f1a487d1c05aff5  tests/test_r1_plan_launch.py
+454143729c3feeb31c04b094ee42bce3b3d7af7f86c85eff596f62b8388be965  tests/test_r1_queue.py
+9dd50ea9bdcef3a832628b7c121453ea5c97af7402ba8188d6aa99d77a529258  tests/test_r1_screen.py
