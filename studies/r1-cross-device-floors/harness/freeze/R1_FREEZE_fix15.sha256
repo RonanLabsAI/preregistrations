@@ -1,0 +1,5 @@
+# stage fix15 2026-11-29 21:24:56 PST reason: Deviation 8: queue reads native-device run metadata from lab_root
+e9595af98d656c390fc95007df4de4350b37a65b5580715741949d053f38d43d  preregs/2026-11-28-r1-floors.md
+ea519f4ec0a3c25bd0c420e1eb0951d61554190abfd2af01f547a5d1357ff430  scripts/r1/r1_queue.py
+5ee8e8091d95f23fe3e42a6fcf04c8d269fdd24f28876e10dfd45bfbd3249661  scripts/r1/r1_screen_analysis.py
+cab78aadfea246bab39408ae041c4fc3883eb7174bc2beda9b67dc9589fbf1b3  tests/test_r1_queue.py

@@ -54,9 +54,15 @@ def aborted_dir_name(run_id: str, timestamp: str = None) -> str:
     return f"{run_id}.aborted-{ts}"
 
 
-def fetch_run_meta(host: str, run_id: str):
+def results_base(device=None) -> str:
+    """fix15: device-side results dir; native (venv) devices write under their lab_root, docker hosts under mom-lab/r1."""
+    nat = L.NATIVE_DEVICES.get(device) if device else None
+    return f"{nat['lab_root']}/results/r1" if nat else "$HOME/mom-lab/r1/results/r1"
+
+
+def fetch_run_meta(host: str, run_id: str, device=None):
     """run_meta.json dict via ssh cat, or None when missing/unreadable."""
-    remote = f"cat $HOME/mom-lab/r1/results/r1/{run_id}/run_meta.json"
+    remote = f"cat {results_base(device)}/{run_id}/run_meta.json"
     r = subprocess.run(["ssh", host, remote], capture_output=True, text=True)
     if r.returncode != 0 or not (r.stdout or "").strip():
         return None
@@ -66,10 +72,10 @@ def fetch_run_meta(host: str, run_id: str):
         return None
 
 
-def archive_aborted_run(host: str, run_id: str) -> str:
+def archive_aborted_run(host: str, run_id: str, device=None) -> str:
     """Rename the aborted run dir aside on the device; returns the archive name."""
     name = aborted_dir_name(run_id)
-    base = "$HOME/mom-lab/r1/results/r1"
+    base = results_base(device)
     subprocess.run(["ssh", host, f"mv {base}/{run_id} {base}/{name}"], capture_output=True, text=True)
     return name
 
@@ -128,14 +134,14 @@ def main(argv=None) -> int:
     for r in runs:
         retried = False
         while True:
-            existing = fetch_run_meta(host, r["run_id"]) if not a.dry_run else None
+            existing = fetch_run_meta(host, r["run_id"], device=a.device) if not a.dry_run else None
             action = decide_existing(existing, retried) if not a.dry_run else "run"
             if action == "skip":
                 log(f"SKIP {r['run_id']} (done)"); break
             if action == "stop":
                 log(f"STOP {r['run_id']}: second aborted run; queue stopped"); return 1
             if action == "archive_and_rerun":
-                name = archive_aborted_run(host, r["run_id"])
+                name = archive_aborted_run(host, r["run_id"], device=a.device)
                 log(f"ABORTED {r['run_id']} moved aside to {name}; rerunning once")
                 retried = True
             if not claim_held():
@@ -152,12 +158,12 @@ def main(argv=None) -> int:
                    else L.shell_cmd(L.docker_run_cmd(a.device, L.offline_inner(r), image_digest=digest)))
             log(f"START {r['run_id']}"); t0 = time.time()
             rc = subprocess.run(["ssh", host, cmd]).returncode
-            after = fetch_run_meta(host, r["run_id"])
+            after = fetch_run_meta(host, r["run_id"], device=a.device)
             verdict = decide_after_run(after, retried)
             if verdict == "finish" and rc == 0:
                 log(f"FINISH {r['run_id']} {time.time() - t0:.0f} s"); break
             if verdict == "archive_and_rerun":
-                name = archive_aborted_run(host, r["run_id"])
+                name = archive_aborted_run(host, r["run_id"], device=a.device)
                 log(f"ABORTED {r['run_id']} moved aside to {name}; rerunning once")
                 retried = True; continue
             if verdict == "stop":
