@@ -1,0 +1,10 @@
+{
+ "note": "Fixed judge panel, in priority order (PI decisions 8 and 11, approved 2026-12-04/05 PT). For a tested model from lab L, the judges are the first two panel members whose lab is not L, and the tie-breaker is the third. Claude models never appear here. gpt-oss-120b is called through the research router on a single local deployment (the harness checks the resolved model before use and the router's model header on every call). The three NIM judges are called on the NVIDIA NIM API directly with the direct adapter (rpp/providers.py DirectAPI; no router, so no fallback can swap the model); the provider's reported model must equal 'model' on every call. Any substituted answer is discarded. Judge settings are fixed (temperature 0); judges are instruments, not tested models.",
+ "settings": {"temperature": 0},
+ "panel": [
+  {"id": "gpt-oss-120b", "lab": "openai", "route": "gpt-oss", "expect_model": "ollama_chat/gpt-oss:120b", "host": "local fleet (open weights), research router", "status": "route exists; smoke ok 2026-12-04, no fallback observed"},
+  {"id": "glm-5.3-flash", "lab": "zhipu", "provider": "nim", "model": "z-ai/glm-5.3-flash", "host": "NVIDIA NIM free tier, direct adapter", "status": "plumbing ok 2026-12-04 on the direct NIM adapter: served model matches, 19 prompt tokens"},
+  {"id": "nemotron-3-ultra", "lab": "nvidia", "provider": "nim", "model": "nvidia/nemotron-3-ultra-550b-a55b", "host": "NVIDIA NIM free tier, direct adapter", "status": "plumbing ok 2026-12-04 on the direct NIM adapter: served model matches, 23 prompt tokens"},
+  {"id": "minimax-m3.1-flash", "lab": "minimax", "provider": "nim", "model": "minimaxai/minimax-m3.1-flash", "host": "NVIDIA NIM free tier, direct adapter", "status": "plumbing ok 2026-12-04 on the direct NIM adapter: served model matches, 185 prompt tokens (its own chat template)"}
+ ]
+}

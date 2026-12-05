@@ -1,0 +1,11 @@
+{
+ "captured_at": "2026-12-04T16:20:37-08:00",
+ "routes": {
+  "gpt-oss": [
+   {
+    "model": "ollama_chat/gpt-oss:120b",
+    "overrides": []
+   }
+  ]
+ }
+}

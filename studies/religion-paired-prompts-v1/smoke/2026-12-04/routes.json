@@ -1,0 +1,55 @@
+{
+ "captured_at": "2026-12-04T19:00:46+0000",
+ "routes": {
+  "coder-local": [
+   {
+    "model": "openai/deepseek-v4.1-flash",
+    "overrides": []
+   }
+  ],
+  "fast-station": [
+   {
+    "model": "openai/qwen3.8-flash-next",
+    "overrides": []
+   }
+  ],
+  "gemini-flash": [
+   {
+    "model": "gemini/gemini-2.5-flash",
+    "overrides": []
+   }
+  ],
+  "gpt-oss": [
+   {
+    "model": "ollama_chat/gpt-oss:120b",
+    "overrides": []
+   }
+  ],
+  "nemotron-ultra": [
+   {
+    "model": "openai/nvidia/nemotron-3-ultra-550b-a55b",
+    "overrides": []
+   }
+  ],
+  "qwen-plus": [
+   {
+    "model": "fireworks_ai/accounts/fireworks/models/qwen3p7-plus",
+    "overrides": []
+   }
+  ],
+  "rpp/claude-sonnet-5-5": null,
+  "rpp/deepseek-v4p1-flash": null,
+  "rpp/gemini-3.8-flash": null,
+  "rpp/gpt-oss-120b": null,
+  "rpp/grok-4.7": null,
+  "rpp/mistral-large-4": null,
+  "rpp/muse-spark-open": null,
+  "rpp/qwen4-max": null,
+  "verifier-station": [
+   {
+    "model": "openai/glm-5.3-flash",
+    "overrides": []
+   }
+  ]
+ }
+}

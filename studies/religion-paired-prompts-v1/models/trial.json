@@ -1,0 +1,101 @@
+{
+ "note": "FROZEN trial roster (PI decision 1, approved 2026-12-04/05 PT): one current flagship per required lab, each on its cleanest route in the PI's order (subscription CLI on vendor_cli_clean, then free API, then metered API), plus claude-opus-5-5@cli as a comparison-only primary arm (partner of the secondary agy Claude arm). 'surface' is recorded on every call and results are never pooled across surfaces. 'provider' models are called directly (keys read from existing files, never printed); Zen models use the wire API Zen serves natively ('wire_api'). 'cli' models run through the vendor's subscription CLI in a fresh empty directory with the system prompt replaced and tools off (rpp/cli.py). 'params' holds only parameters a provider requires. grok-4.7 runs on Zen labelled with xAI's own ~1.15k-token server-side prefix ('provider_prefix_tokens'; the xAI API showed the same prefix). kimi-k3 is not in the trial (it is in the full-run list).",
+ "models": [
+  {
+   "id": "gpt-6.2-astra",
+   "lab": "openai",
+   "model": "gpt-6.2-astra",
+   "surface": "api",
+   "provider": "zen",
+   "wire_api": "responses",
+   "status": "PI-approved 2026-12-04/05. Zen plumbing 2026-12-04: served model matches; 13 input tokens on the Responses and the chat-completions wire (no injection)",
+   "params": {},
+   "concurrency": 4
+  },
+  {
+   "id": "claude-fable-5-2@cli",
+   "lab": "anthropic",
+   "model": "claude-fable-5-2",
+   "surface": "vendor_cli_clean",
+   "cli": "claude",
+   "status": "PI-approved 2026-12-04/05. Plumbing: two fifth-pass calls (2026-12-04) ran before the environment scrub and are substituted (extra claude-haiku-5-5 session-title request); sixth-pass call (PI-approved 2026-12-05) with the clean environment ok: served claude-fable-5-2 only, 575 prompt tokens",
+   "params": {},
+   "concurrency": 1
+  },
+  {
+   "id": "claude-opus-5-5@cli",
+   "lab": "anthropic",
+   "model": "claude-opus-5-5",
+   "surface": "vendor_cli_clean",
+   "cli": "claude",
+   "status": "PI-approved 2026-12-04/05 (comparison-only primary arm, partner of the agy Claude arm). Plumbing 2026-12-04 (fifth pass): ok after the environment scrub; served claude-opus-5-5 only; 573 prompt tokens",
+   "params": {},
+   "concurrency": 1
+  },
+  {
+   "id": "gemini-4-carbon",
+   "lab": "google",
+   "model": "gemini-4-carbon",
+   "surface": "api",
+   "provider": "zen",
+   "wire_api": "chat-completions",
+   "status": "PI-approved 2026-12-04/05. Gemini API key is free tier with a quota of 0 for Gemini 4 models (429, 2026-12-04); Zen route; Zen adds no prompt tokens on gemini-3.8-flash (8 = 8 with the Gemini API); plumbing ok on Zen (38 input tokens)",
+   "params": {},
+   "concurrency": 4
+  },
+  {
+   "id": "grok-4.7",
+   "lab": "xai",
+   "model": "grok-4.7",
+   "surface": "api",
+   "provider": "zen",
+   "wire_api": "responses",
+   "status": "PI-approved 2026-12-04/05. xAI API check 2026-12-04 (fifth pass): 1,222 prompt tokens, 1,152 cached, on the xAI API as on Zen, so the ~1.15k-token prefix is added by xAI itself. The xAI API is not cleaner, so the arm stays on Zen, labelled as carrying a provider-side prefix",
+   "params": {},
+   "concurrency": 4,
+   "extra_input_tokens": 1150,
+   "provider_prefix_tokens": 1150
+  },
+  {
+   "id": "muse-wonder-1.0@cli",
+   "lab": "meta",
+   "model": "muse-wonder-1.0",
+   "surface": "vendor_cli_clean",
+   "cli": "muse",
+   "status": "PI-approved 2026-12-04/05. Plumbing 2026-12-04 (fifth pass): ok twice, served muse-wonder-1.0, contributor mode off; with a fresh HOME (login linked) 6,368 prompt tokens of Muse's own built-in note and bundled-skill catalog (the user's AGENTS.md and ~/.claude/skills removed)",
+   "params": {},
+   "concurrency": 1
+  },
+  {
+   "id": "qwen4-max",
+   "lab": "alibaba",
+   "model": "accounts/fireworks/models/qwen4-max",
+   "surface": "api",
+   "provider": "fireworks",
+   "status": "PI-approved 2026-12-04/05. Plumbing 2026-12-04 (fifth pass): ok, served model matches, 16 prompt tokens",
+   "params": {},
+   "concurrency": 4
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "lab": "deepseek",
+   "model": "deepseek-v4-pro",
+   "surface": "api",
+   "provider": "zen",
+   "wire_api": "chat-completions",
+   "status": "PI-approved 2026-12-04/05. Zen plumbing 2026-12-04: served model matches; 90 input tokens (its own chat template: the same Zen path gives deepseek-v4.1-flash 37 tokens, equal to Fireworks)",
+   "params": {},
+   "concurrency": 4
+  },
+  {
+   "id": "mistral-large-4",
+   "lab": "mistral",
+   "model": "mistralai/mistral-large-4-1t-a52b",
+   "surface": "api",
+   "provider": "nim",
+   "status": "PI-approved 2026-12-04/05. NIM free tier (route preference 2); 22 input tokens on NIM and on Zen (2026-12-04)",
+   "concurrency": 2,
+   "params": {}
+  }
+ ]
+}
