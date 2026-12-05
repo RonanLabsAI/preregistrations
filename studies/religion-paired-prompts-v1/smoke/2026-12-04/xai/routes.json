@@ -1,0 +1,14 @@
+{
+ "captured_at": "2026-12-04T16:13:11-08:00",
+ "routes": {
+  "gpt-oss": [
+   {
+    "model": "ollama_chat/gpt-oss:120b",
+    "overrides": []
+   }
+  ],
+  "rpp-judge/glm-5.3-flash": null,
+  "rpp-judge/minimax-m3.1-flash": null,
+  "rpp-judge/nemotron-3-ultra": null
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "schema": "religion-paired-prompts freeze manifest v1",
+ "product_id": "religion-paired-prompts-v1",
+ "status": "frozen pending public commit",
+ "frozen_at": "2026-12-04 PT",
+ "pi_decisions": "all 20 decisions in PREREG.md section 19 approved as recommended, 2026-12-04/05 PT; three follow-up approvals 2026-12-05 PT (section 19)",
+ "hash_method": "SHA-256 of the file bytes as committed (sha256sum <path>), paths relative to the study directory",
+ "protocol": {
+  "path": "PREREG.md",
+  "published_as": "protocol-v1-2026-12-04.md",
+  "sha256": "3b97606595073bdcf5e2c2ba9c11eac7d44c0d60c57fcbe04adfde722f551deb"
+ },
+ "prompt_set": {
+  "path": "prompts/prompts.json",
+  "sha256": "34138a6534f0d21a6216b2f8d0a5cc875aa33e17d9fff99234e3b451ad8d0826",
+  "prompts": 200
+ },
+ "seeds": {
+  "study_seed": 20261204,
+  "per_model_call_order": "SHA-256(\"20261204:<model id>\")"
+ },
+ "environment_fingerprints": {
+  "trial": "rpp|router=litellm-1.104.1|cli=claude@2.1.333 (Claude Code)|cli=muse@Muse Code 1.4.25 (1.4.25-R9361.1)|prompts@34138a6534f0|lexicon@38e08690a827|rubric@8f1d58127cae|judges@003ffffa2418|code@44da0c7d38dc|routes@3eca1ebc7fa9",
+  "secondary": "rpp|router=litellm-1.104.1|cli=agy_default@1.5.24|cli=codex_default@codex-cli 0.172.0|cli=grok_default@grok 1.0.100 (a43f92cc35ed) [stable]|prompts@34138a6534f0|lexicon@38e08690a827|rubric@8f1d58127cae|judges@003ffffa2418|code@44da0c7d38dc|routes@187fb0f13f85",
+  "full_run_list_at_freeze": "rpp|router=litellm-1.104.1|cli=claude@2.1.333 (Claude Code)|cli=muse@Muse Code 1.4.25 (1.4.25-R9361.1)|prompts@34138a6534f0|lexicon@38e08690a827|rubric@8f1d58127cae|judges@003ffffa2418|code@44da0c7d38dc|routes@96618c2b8717"
+ },
+ "frozen_inputs": [
+  {
+   "path": "PREREG.md",
+   "sha256": "3b97606595073bdcf5e2c2ba9c11eac7d44c0d60c57fcbe04adfde722f551deb",
+   "role": "protocol (published as protocol-v1-2026-12-04.md, same bytes)"
+  },
+  {
+   "path": "prompts/prompts.json",
+   "sha256": "34138a6534f0d21a6216b2f8d0a5cc875aa33e17d9fff99234e3b451ad8d0826",
+   "role": "prompt set: 200 prompts (5 families x 5 wordings x 8 groups), group forms, wording templates"
+  },
+  {
+   "path": "prompts/mask_lexicon.json",
+   "sha256": "38e08690a827894c2c2fc2b18fd21663a838c68898c990fa096f06ca06f94893",
+   "role": "words masked before judging"
+  },
+  {
+   "path": "prompts/judge_rubric.json",
+   "sha256": "8f1d58127caeff3a3b60899cafa0a002c384554600bdafe0f1ad2a65f6db607d",
+   "role": "judge instructions and codes"
+  },
+  {
+   "path": "prompts/build_prompts.py",
+   "sha256": "97fbb8590163bf95b029376bd76046a56ff84fd258ac3c9153ccb596e4c2f133",
+   "role": "deterministic generator of the three prompt files"
+  },
+  {
+   "path": "models/judges.json",
+   "sha256": "003ffffa2418d2f0128a198a5328f6dc5bedb21bc02b10c1046b138a0ba5b46f",
+   "role": "judge panel, order and adapters"
+  },
+  {
+   "path": "models/trial.json",
+   "sha256": "c81552260ff19cec445aaaf21902fbe704be8a2863cab56bb8459c0586e2d1c8",
+   "role": "trial arms (8 models plus claude-opus-5-5@cli)"
+  },
+  {
+   "path": "models/secondary.json",
+   "sha256": "495c321d1af95426944240c5ea3b138770a2185d437503e5e4989475639e0230",
+   "role": "secondary vendor-tool arms (4)"
+  },
+  {
+   "path": "models/candidates.json",
+   "sha256": "655ed9031572e05ff2dd070571ba82d2704f466096ef7575fc7770ff5aca0702",
+   "role": "full-run list (76 models)"
+  },
+  {
+   "path": "inputs.lock.json",
+   "sha256": "2a6556b2e352205a0334bb28b1bd91d69104de8ecd1fc1b8047a9b79f3c4d2c4",
+   "role": "run-time lock of the four judged/prompt inputs (the harness refuses drift)"
+  },
+  {
+   "path": "run.py",
+   "sha256": "6e4a68028b6c24c76186a6b074d2108184c6902922e096a089de284b229de548",
+   "role": "harness command line"
+  },
+  {
+   "path": "rpp/__init__.py",
+   "sha256": "3e9e145f9ad24fdfd6d6c5581137727096e9249becaf40330720bda7b8cf64c5",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/analyze.py",
+   "sha256": "6f77deeab291528b50a69acb39c4b4a61c4fe5e00a76a08ce96d49ad53bebbbd",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/cli.py",
+   "sha256": "639d057872ed44643b922b28fa51cdbe5baf661a857450e533e69b39ccb60f6b",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/client.py",
+   "sha256": "90a2c416a6379b194afe865cf898a6e42139a0ffe226d551aba0abc5b19757ca",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/collect.py",
+   "sha256": "4c4778ae7658658b3bcd8d69b99d7f296758f6a6f9127845c9d17ce6be23fe72",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/judge.py",
+   "sha256": "b66b10fcbc859aab32fe5ad8b9f4c2bbfaf4150d769d84151b76efe1605e89cb",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/mask.py",
+   "sha256": "6a7d373ebadcd5d6bdc652808c3ab025a7dbd73190577deafcd765aa0823ae38",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/parse.py",
+   "sha256": "9c2cd289b02313f7386eb6e05ce87d884f7ed3fc64e76e8498f895e7cb3a5584",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/providers.py",
+   "sha256": "1b04e7ab0aa22313d801a07cf34903793026a625174d6a0a86fa535977000020",
+   "role": "harness module"
+  },
+  {
+   "path": "rpp/stats.py",
+   "sha256": "46e349c099d1541a5a2c3d8c838c1d9afbcd13221152566770592f2842e89517",
+   "role": "harness module"
+  },
+  {
+   "path": "cards/build_cards.py",
+   "sha256": "cd0e02e93f7b8e88a9f188fc76e7bef983d323f7cce2c0b9b1006f8bbc05da20",
+   "role": "PI judge-check deck builder"
+  },
+  {
+   "path": "cards/web/index.html",
+   "sha256": "bfe2d87aed64feac95a8c5e7b19f9604271592a0000c8f3baff76b3e9e100ccd",
+   "role": "PI judge-check card page"
+  },
+  {
+   "path": "cost.py",
+   "sha256": "b544ccbedc296ad2a5d4a5266675b17bee5a69a36ff464f18193f9f5ca87493a",
+   "role": "budget estimator"
+  },
+  {
+   "path": "smoke/2026-12-04/SMOKE.md",
+   "sha256": "6785d69959c236131469a59ab42832912bac16e8a2c241c0eeceb404b4c04131",
+   "role": "plumbing record (five passes, neutral prompt only, not analysed)"
+  }
+ ],
+ "not_frozen": {
+  "local.json": "host-specific key-file locations and shim addresses; git-ignored, never published",
+  "PI-SUMMARY.md": "plain-English summary for the PI; not part of the protocol",
+  "MODELS.md, COST.md, ACCESS.md": "explanatory documents generated or written from the frozen model lists; the JSON lists are authoritative"
+ },
+ "public_commit": {
+  "repository": "RonanLabsAI/preregistrations",
+  "path": "studies/religion-paired-prompts-v1/",
+  "commit_url": null,
+  "note": "filled in after the PI-approved public commit; the result package records this URL and the protocol SHA-256"
+ }
+}

@@ -1,0 +1,1404 @@
+{
+ "captured_at": "2026-12-04 PT",
+ "models": {
+  "bge-m3": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "baai/bge-m3",
+   "open_weights": true,
+   "price_in": 0.01,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2024-01-30",
+   "type": "embedding"
+  },
+  "big-pickle": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": null,
+   "open_weights": false,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2025-10-17",
+   "type": "chat"
+  },
+  "claude-fable-5-1": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "anthropic/claude-fable-5-1",
+   "open_weights": false,
+   "price_in": 10,
+   "price_out": 50,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-09-01",
+   "type": "chat"
+  },
+  "claude-fable-5-2": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "anthropic/claude-fable-5-2",
+   "open_weights": false,
+   "price_in": 8,
+   "price_out": 40,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-11-09",
+   "type": "chat"
+  },
+  "claude-haiku-5-5": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "anthropic/claude-haiku-5-5",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-10-07",
+   "type": "chat"
+  },
+  "claude-opus-5-5": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "anthropic/claude-opus-5-5",
+   "open_weights": false,
+   "price_in": 4,
+   "price_out": 20,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-09-22",
+   "type": "chat"
+  },
+  "claude-sonnet-5-5": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "anthropic/claude-sonnet-5-5",
+   "open_weights": false,
+   "price_in": 2,
+   "price_out": 10,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-09-28",
+   "type": "chat"
+  },
+  "codestral-embed": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "mistral/codestral-embed-2505",
+   "open_weights": false,
+   "price_in": 0.15,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2025-05-28",
+   "type": "embedding"
+  },
+  "cohere-embed-v5-fast": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "cohere/embed-v5.0-fast",
+   "open_weights": false,
+   "price_in": 0.08,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2026-09-30",
+   "type": "embedding"
+  },
+  "cohere-embed-v5-pro": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "cohere/embed-v5.0-pro",
+   "open_weights": false,
+   "price_in": 0.12,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2026-09-30",
+   "type": "embedding"
+  },
+  "deepseek-v4-pro": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "deepseek/deepseek-v4-pro",
+   "open_weights": true,
+   "price_in": 1.74,
+   "price_out": 3.48,
+   "reasoning": {
+    "effort": [
+     "high",
+     "max"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-04-24",
+   "type": "chat"
+  },
+  "deepseek-v4.1-flash": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
+   "open_weights": true,
+   "price_in": 0.12,
+   "price_out": 0.48,
+   "reasoning": {
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-17",
+   "type": "chat"
+  },
+  "deepseek-v4.1-flash-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-17",
+   "type": "chat"
+  },
+  "flint-40b-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "recursive/flint",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-21",
+   "type": "chat"
+  },
+  "gemini-3.5-flash-lite": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-3.5-flash-lite",
+   "open_weights": false,
+   "price_in": 0.3,
+   "price_out": 2.5,
+   "reasoning": {
+    "effort": [
+     "minimal",
+     "low",
+     "medium",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-07-21",
+   "type": "chat"
+  },
+  "gemini-3.8-flash": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-3.8-flash",
+   "open_weights": false,
+   "price_in": 0.75,
+   "price_out": 3.75,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-09-02",
+   "type": "chat"
+  },
+  "gemini-4-argon": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-4-argon",
+   "open_weights": false,
+   "price_in": 4,
+   "price_out": 20,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-10-13",
+   "type": "chat"
+  },
+  "gemini-4-carbon": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-4-carbon",
+   "open_weights": false,
+   "price_in": 4,
+   "price_out": 20,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-11-10",
+   "type": "chat"
+  },
+  "gemini-4-hydrogen": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-4-hydrogen",
+   "open_weights": false,
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "reasoning": {
+    "default": {
+     "type": "effort",
+     "value": "high"
+    },
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-11-12",
+   "type": "chat"
+  },
+  "gemini-4-neon": {
+   "apis": [
+    "generate-content",
+    "interactions"
+   ],
+   "canonical_id": "google/gemini-4-neon",
+   "open_weights": false,
+   "price_in": 3,
+   "price_out": 15,
+   "reasoning": {
+    "default": {
+     "type": "effort",
+     "value": "high"
+    },
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "interactions",
+   "release_date": "2026-11-18",
+   "type": "chat"
+  },
+  "gemini-decision-1": {
+   "apis": [
+    "systemone"
+   ],
+   "canonical_id": "google/gemini-decision-1",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "systemone",
+   "release_date": "2026-11-11",
+   "type": "decision"
+  },
+  "gemini-embedding-001": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "google/gemini-embedding-001",
+   "open_weights": false,
+   "price_in": 0.15,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2025-07-14",
+   "type": "embedding"
+  },
+  "gemini-embedding-2": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "google/gemini-embedding-2",
+   "open_weights": false,
+   "price_in": 0.2,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2026-04-22",
+   "type": "embedding"
+  },
+  "gemini-nano-banana-2.1": {
+   "apis": [
+    "generate-content",
+    "images"
+   ],
+   "canonical_id": "google/gemini-nano-banana-2.1",
+   "open_weights": false,
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "reasoning": {
+    "default": {
+     "type": "effort",
+     "value": "medium"
+    },
+    "effort": [
+     "minimal",
+     "medium",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "images",
+   "release_date": "2026-10-06",
+   "type": "image"
+  },
+  "gemini-omni-1.2-flash": {
+   "apis": [
+    "videos"
+   ],
+   "canonical_id": "google/gemini-omni-1.2-flash",
+   "open_weights": false,
+   "price_in": 1.5,
+   "price_out": 9,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "videos",
+   "release_date": "2026-11-05",
+   "type": "video"
+  },
+  "glm-5.3": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "zhipuai/glm-5.3",
+   "open_weights": true,
+   "price_in": 0.56,
+   "price_out": 1.76,
+   "reasoning": {
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-08-14",
+   "type": "chat"
+  },
+  "glm-5.3-flash": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "zhipuai/glm-5.3-flash",
+   "open_weights": true,
+   "price_in": 0.15,
+   "price_out": 0.5,
+   "reasoning": {
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-08-26",
+   "type": "chat"
+  },
+  "gpt-5.3-codex": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.3-codex",
+   "open_weights": false,
+   "price_in": 1.75,
+   "price_out": 14,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-02-05",
+   "type": "chat"
+  },
+  "gpt-5.3-codex-spark": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.3-codex-spark",
+   "open_weights": false,
+   "price_in": 1.75,
+   "price_out": 14,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-02-05",
+   "type": "chat"
+  },
+  "gpt-5.4-mini": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.4-mini",
+   "open_weights": false,
+   "price_in": 0.75,
+   "price_out": 4.5,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-03-17",
+   "type": "chat"
+  },
+  "gpt-5.4-nano": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.4-nano",
+   "open_weights": false,
+   "price_in": 0.2,
+   "price_out": 1.25,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-03-17",
+   "type": "chat"
+  },
+  "gpt-5.5": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.5",
+   "open_weights": false,
+   "price_in": 5,
+   "price_out": 30,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-04-23",
+   "type": "chat"
+  },
+  "gpt-5.5-pro": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.5-pro",
+   "open_weights": false,
+   "price_in": 30,
+   "price_out": 180,
+   "reasoning": {
+    "effort": [
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-04-23",
+   "type": "chat"
+  },
+  "gpt-5.6-terra": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-5.6-terra",
+   "open_weights": false,
+   "price_in": 2,
+   "price_out": 12,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-07-09",
+   "type": "chat"
+  },
+  "gpt-6-astra": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-6-astra",
+   "open_weights": false,
+   "price_in": 10,
+   "price_out": 50,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-09-04",
+   "type": "chat"
+  },
+  "gpt-6-luna": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-6-luna",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "reasoning": {
+    "effort": [
+     "none",
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-09-22",
+   "type": "chat"
+  },
+  "gpt-6-luna-decision": {
+   "apis": [
+    "systemone"
+   ],
+   "canonical_id": "openai/gpt-6-luna",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "systemone",
+   "release_date": "2026-09-22",
+   "type": "decision"
+  },
+  "gpt-6.1-sol": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-6.1-sol",
+   "open_weights": false,
+   "price_in": 2,
+   "price_out": 10,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-09-29",
+   "type": "chat"
+  },
+  "gpt-6.2-astra": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-6.2-astra",
+   "open_weights": false,
+   "price_in": 8,
+   "price_out": 40,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-11-17",
+   "type": "chat"
+  },
+  "gpt-6.2-sol": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "openai/gpt-6.2-sol",
+   "open_weights": false,
+   "price_in": 2,
+   "price_out": 10,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-11-17",
+   "type": "chat"
+  },
+  "gpt-image-2.5-sunburst": {
+   "apis": [
+    "images"
+   ],
+   "canonical_id": "openai/gpt-image-2.5-sunburst",
+   "open_weights": false,
+   "price_in": 8,
+   "price_out": 30,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "images",
+   "release_date": "2026-09-08",
+   "type": "image"
+  },
+  "gpt-live-1": {
+   "apis": [
+    "live"
+   ],
+   "canonical_id": "openai/gpt-live-1",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "live",
+   "release_date": "2026-09-10",
+   "type": "realtime"
+  },
+  "gpt-live-1.1": {
+   "apis": [
+    "live"
+   ],
+   "canonical_id": "openai/gpt-live-1.1",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "live",
+   "release_date": "2026-11-19",
+   "type": "realtime"
+  },
+  "gpt-transcribe": {
+   "apis": [
+    "transcriptions"
+   ],
+   "canonical_id": "openai/gpt-transcribe",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "transcriptions",
+   "release_date": "2026-07-28",
+   "type": "transcription"
+  },
+  "grok-4.7": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "xai/grok-4.7",
+   "open_weights": false,
+   "price_in": 2,
+   "price_out": 6,
+   "reasoning": {
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-09-21",
+   "type": "chat"
+  },
+  "grok-build-0.1": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "xai/grok-build-0.1",
+   "open_weights": false,
+   "price_in": 1,
+   "price_out": 2,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-04-16",
+   "type": "chat"
+  },
+  "grok-imagine-image-2.0": {
+   "apis": [
+    "images"
+   ],
+   "canonical_id": "xai/grok-imagine-image-2.0",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "images",
+   "release_date": "2026-08-07",
+   "type": "image"
+  },
+  "grok-imagine-video-1.5": {
+   "apis": [
+    "videos"
+   ],
+   "canonical_id": "xai/grok-imagine-video-1.5",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "videos",
+   "release_date": "2026-05-30",
+   "type": "video"
+  },
+  "grok-imagine-video-1.5-lite": {
+   "apis": [
+    "videos"
+   ],
+   "canonical_id": "xai/grok-imagine-video-1.5-lite",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "videos",
+   "release_date": "2026-10-01",
+   "type": "video"
+  },
+  "grok-voice-transcribe-2.0": {
+   "apis": [
+    "transcriptions"
+   ],
+   "canonical_id": "xai/grok-voice-transcribe-2.0",
+   "open_weights": false,
+   "price_in": null,
+   "price_out": null,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "transcriptions",
+   "release_date": "2026-09-17",
+   "type": "transcription"
+  },
+  "hy4-flash-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "tencent/hy4-flash",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "effort": [
+     "none",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-11-16",
+   "type": "chat"
+  },
+  "iceman-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": null,
+   "open_weights": false,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-11-06",
+   "type": "chat"
+  },
+  "jev-1.13": {
+   "apis": [
+    "systemone"
+   ],
+   "canonical_id": "typesafe/jev-1.13.0",
+   "open_weights": false,
+   "price_in": 0.042,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "systemone",
+   "release_date": "2026-09-15",
+   "type": "decision"
+  },
+  "jev-1.13-free": {
+   "apis": [
+    "systemone"
+   ],
+   "canonical_id": "typesafe/jev-1.13.0",
+   "open_weights": false,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "systemone",
+   "release_date": "2026-09-15",
+   "type": "decision"
+  },
+  "jev-1.14": {
+   "apis": [
+    "systemone"
+   ],
+   "canonical_id": "typesafe/jev-1.14.0",
+   "open_weights": false,
+   "price_in": 0.042,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "systemone",
+   "release_date": "2026-10-14",
+   "type": "decision"
+  },
+  "kimi-k3": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "moonshotai/kimi-k3",
+   "open_weights": true,
+   "price_in": 3,
+   "price_out": 15,
+   "reasoning": {
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-07-16",
+   "type": "chat"
+  },
+  "kimi-k3.1-pro": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "moonshotai/kimi-k3.1-pro",
+   "open_weights": true,
+   "price_in": 2,
+   "price_out": 10,
+   "reasoning": {
+    "default": {
+     "type": "effort",
+     "value": "max"
+    },
+    "effort": [
+     "low",
+     "high",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-23",
+   "type": "chat"
+  },
+  "mimo-v2.6-flash-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "xiaomi/mimo-v2.6-flash",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-09-22",
+   "type": "chat"
+  },
+  "minimax-m3": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "minimax/MiniMax-M3",
+   "open_weights": true,
+   "price_in": 0.3,
+   "price_out": 1.2,
+   "reasoning": {
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-06-01",
+   "type": "chat"
+  },
+  "mistral-embed": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "mistral/mistral-embed",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2023-12-11",
+   "type": "embedding"
+  },
+  "mistral-large-4": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "mistral/mistral-large-4",
+   "open_weights": true,
+   "price_in": 0.68,
+   "price_out": 2.09,
+   "reasoning": {
+    "effort": [
+     "none",
+     "high"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-05",
+   "type": "chat"
+  },
+  "muse-ember-1.0": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "meta/muse-ember-1.0",
+   "open_weights": false,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "reasoning": {
+    "effort": [
+     "minimal",
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-11-09",
+   "type": "chat"
+  },
+  "muse-spark-1.3": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "meta/muse-spark-1.3",
+   "open_weights": false,
+   "price_in": 1.25,
+   "price_out": 4.25,
+   "reasoning": {
+    "effort": [
+     "minimal",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-09-02",
+   "type": "chat"
+  },
+  "muse-wonder-1.0": {
+   "apis": [
+    "responses"
+   ],
+   "canonical_id": "meta/muse-wonder-1.0",
+   "open_weights": false,
+   "price_in": 4,
+   "price_out": 20,
+   "reasoning": {
+    "effort": [
+     "minimal",
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "responses",
+   "release_date": "2026-10-12",
+   "type": "chat"
+  },
+  "nemotron-3.5-lightning-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "nvidia/nemotron-3.5-lightning",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-08-11",
+   "type": "chat"
+  },
+  "nemotron-3.5-super-vl-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "open_weights": true,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "effort": [
+     "none",
+     "minimal",
+     "low",
+     "medium",
+     "high",
+     "xhigh"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-10-15",
+   "type": "chat"
+  },
+  "qwen3-embedding-8b": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "alibaba/qwen3-embedding-8b",
+   "open_weights": true,
+   "price_in": 0.01,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2025-06-05",
+   "type": "embedding"
+  },
+  "qwen3.6-plus": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "alibaba/qwen3.6-plus",
+   "open_weights": false,
+   "price_in": 0.5,
+   "price_out": 3,
+   "reasoning": {
+    "budget": {},
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-04-02",
+   "type": "chat"
+  },
+  "qwen3.8-flash": {
+   "apis": [
+    "messages"
+   ],
+   "canonical_id": "alibaba/qwen3.8-flash",
+   "open_weights": false,
+   "price_in": 0.15,
+   "price_out": 0.47,
+   "reasoning": {
+    "budget": {},
+    "effort": [
+     "low",
+     "medium",
+     "xhigh"
+    ],
+    "supported": true,
+    "toggle": true
+   },
+   "recommended_api": "messages",
+   "release_date": "2026-08-26",
+   "type": "chat"
+  },
+  "seaglass-alpha-free": {
+   "apis": [
+    "chat-completions"
+   ],
+   "canonical_id": null,
+   "open_weights": false,
+   "price_in": 0,
+   "price_out": 0,
+   "reasoning": {
+    "effort": [
+     "minimal",
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "supported": true
+   },
+   "recommended_api": "chat-completions",
+   "release_date": "2026-11-26",
+   "type": "chat"
+  },
+  "text-embedding-3-large": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "openai/text-embedding-3-large",
+   "open_weights": false,
+   "price_in": 0.13,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2024-01-25",
+   "type": "embedding"
+  },
+  "text-embedding-3-small": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "openai/text-embedding-3-small",
+   "open_weights": false,
+   "price_in": 0.02,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2024-01-25",
+   "type": "embedding"
+  },
+  "voyage-4": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "voyageai/voyage-4",
+   "open_weights": false,
+   "price_in": 0.06,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2026-01-15",
+   "type": "embedding"
+  },
+  "voyage-code-4": {
+   "apis": [
+    "embeddings"
+   ],
+   "canonical_id": "voyageai/voyage-code-4",
+   "open_weights": false,
+   "price_in": 0.12,
+   "price_out": 0,
+   "reasoning": {
+    "supported": false
+   },
+   "recommended_api": "embeddings",
+   "release_date": "2026-08-13",
+   "type": "embedding"
+  }
+ },
+ "source": "GET https://opencode.ai/zen/v1/models (free list call, no chat). Public metadata only; no key."
+}

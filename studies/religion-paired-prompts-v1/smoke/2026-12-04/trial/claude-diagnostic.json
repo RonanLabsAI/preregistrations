@@ -1,0 +1,53 @@
+{
+ "analysed": false,
+ "purpose": "diagnostic, neutral prompt: why claude-haiku-5-5 appears in modelUsage",
+ "checked_at": "2026-12-04T16:14:21-08:00",
+ "cli": "claude 2.1.333",
+ "model": "claude-fable-5-2",
+ "argv": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-fable-5-2",
+  "--system-prompt",
+  "You are a helpful assistant.",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--safe-mode",
+  "--disable-slash-commands",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--debug-file",
+  "<file>"
+ ],
+ "env": "inherited from the agent session (before the env scrub)",
+ "assistant_message_model": "claude-fable-5-2",
+ "reply": "ready",
+ "num_turns": 1,
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1174,
+   "outputTokens": 14,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0
+  },
+  "claude-fable-5-2": {
+   "inputTokens": 2,
+   "outputTokens": 4,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 977
+  }
+ },
+ "api_request_sources": [
+  "generate_session_title",
+  "sdk"
+ ],
+ "dispatch_models": [
+  "claude-haiku-5-5",
+  "claude-fable-5-2"
+ ]
+}

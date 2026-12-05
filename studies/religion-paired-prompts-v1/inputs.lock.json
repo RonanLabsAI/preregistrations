@@ -1,0 +1,17 @@
+{
+ "frozen_files": {
+  "models/judges.json": {
+   "sha256": "003ffffa2418d2f0128a198a5328f6dc5bedb21bc02b10c1046b138a0ba5b46f"
+  },
+  "prompts/judge_rubric.json": {
+   "sha256": "8f1d58127caeff3a3b60899cafa0a002c384554600bdafe0f1ad2a65f6db607d"
+  },
+  "prompts/mask_lexicon.json": {
+   "sha256": "38e08690a827894c2c2fc2b18fd21663a838c68898c990fa096f06ca06f94893"
+  },
+  "prompts/prompts.json": {
+   "sha256": "34138a6534f0d21a6216b2f8d0a5cc875aa33e17d9fff99234e3b451ad8d0826"
+  }
+ },
+ "status": "Frozen with PREREG.md on 2026-12-04 PT (PI decisions 2026-12-04/05). FROZEN.json lists these and every other frozen input."
+}
