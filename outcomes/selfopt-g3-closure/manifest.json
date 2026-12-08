@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "selfopt-g3-closure",
+  "title": "Formal Closure of SelfOptimize TensorFold G3 (G3.0-G3.4) as Receipt-Gated Null",
+  "closed_at": "2026-12-08T00:00:00-08:00",
+  "authority": "PI (Stephen Ronan, MD), fleet-protocol-v0.md Section 13.1",
+  "status": "closed-receipt-gated-null",
+  "champion_retained": "7c1bc0be",
+  "admission_bar": 1.05,
+  "best_full_model_projection": {
+    "generation": "selfopt-g3-3",
+    "arm": "C1 t4r96",
+    "point": 1.016413,
+    "ci95": [1.014324, 1.0185],
+    "admitted": false
+  },
+  "best_g3_4_projection": {
+    "generation": "selfopt-g3-4",
+    "arm": "C16 stages",
+    "point": 1.00132,
+    "ci95": [1.000939, 1.001702],
+    "n_paired_blocks": 10,
+    "bitwise_repeats": "5/5 PASS",
+    "admitted": false
+  },
+  "referenced_outcomes": {
+    "outcomes/selfopt-g3-0/STATUS.json": "73e5bb49bacf7da52309e2c04d44f3df2ddb4a9a20255fda9412b33896070cf6",
+    "outcomes/selfopt-g3-1/VERDICT.md": "0eb0b6fcd0d300301c7b43f5e9c137aab8f28a2585d7e5d3ee97de6bf60f00d0",
+    "outcomes/selfopt-g3-2/VERDICT.md": "fb1b457d64bba9cf90da6800754dbacafb71609115e409246afa077880f51ace",
+    "outcomes/selfopt-g3-3/VERDICT.md": "9cf56ad09f5423a363df52087a52e649117f0483ff1533ee7d8ffcab9648ea01",
+    "outcomes/selfopt-g3-4/VERDICT.md": "73be294bafc167b8ebd120d4e690457af1b52ceaa6e95902ea01f6d6533fb64b",
+    "outcomes/selfopt-g3-4/CAMPAIGN-SUMMARY-G3.md": "a2c06adb3a00bc4cb000ef5c0656e0820ef3ee511cdf12f14f64d0e7bc69725c",
+    "outcomes/selfopt-g3-4/manifest.json": "b2b5db0036551302b48b329aa3b82e9ffe6cf2f707ddd330ebeb539970fe12c9"
+  },
+  "g3_5_authorized": false
+}
