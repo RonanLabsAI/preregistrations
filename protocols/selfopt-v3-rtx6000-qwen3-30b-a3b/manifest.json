@@ -1,0 +1,20 @@
+{
+  "protocol_id": "selfopt-v3-rtx6000-qwen3-30b-a3b",
+  "frozen_date": "2026-12-08",
+  "line": "C",
+  "product_type": "selfoptimize-campaign",
+  "hardware_class": "rtx6000",
+  "model": "RedHatAI/Qwen3-30B-A3B-quantized.w4a16",
+  "weight_sha256": "2fb774a5c8301e476183beef74f174c6fdeeeeea6ebeb5c5c52b9fbb49ef62ec",
+  "vllm_image_digest": "vllm/vllm-openai@sha256:cb9bc64f0f038c2c2ebf13b31248fb87aca40c356c3d20f363be087cfcff1fcd",
+  "sglang_image_digest": "lmsysorg/sglang@sha256:352f1373e721c37d0849cf10ac9ec3c5b81dce76e148b9f271c1b59085eaba1d",
+  "charter_sha256": "918ce9850bfa5862a736bae1efbdfa983ec9e10768dc1a64ca292edbf9df350b",
+  "card_sha256": "47585d48d371ceae4122975cda1a9bbeeb5eab86dd70db13c6c82c2b32a300da",
+  "protocol_md_sha256": "47585d48d371ceae4122975cda1a9bbeeb5eab86dd70db13c6c82c2b32a300da",
+  "evaluator_sha256": "0b3a2c5b1016dc7d97b993ba6ea7066f79f5dba86a03f424c546a9310514ecec",
+  "dev_split_sha256": "b7a19d6265755e7813929fb27f81075cc83062d02bf4c3563b255f7ceac083ee",
+  "locked_confirm_split_sha256": "78b76920b58adcdf3d1df39b741e95104efabb54e5e5f9a95849e164fa94aa62",
+  "gate4_reviewer_model": "claude-opus-5-5",
+  "gate4_reviewer_family": "anthropic",
+  "gate4_author_family": "google"
+}

@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "id": "dev-c1-c16-fixed-256-v1",
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "prompts": [
+    "Explain in clear technical detail how GPU warp scheduling hides global memory latency during matrix-vector multiplication, including occupancy tradeoffs and register pressure.",
+    "Write a concise architectural comparison of paged KV-cache block allocation versus contiguous preallocation for autoregressive LLM serving under mixed prompt lengths.",
+    "Derive the arithmetic intensity of BF16 dense matrix-vector multiply for batch sizes 1, 8, 16, and 64, and identify the ridge point on a 1.6 TB/s memory system.",
+    "Describe the failure modes of speculative decoding when acceptance rate drops across diverse coding prompts and how tree verification bounds worst-case latency.",
+    "Explain why CUDA graph capture reduces CPU launch overhead during decode and list the dynamic tensor shapes that break naive graph replay.",
+    "Outline a deterministic statistical methodology for paired A/B benchmarking on shared accelerators, covering thermal drift, counterbalanced ordering, and confidence intervals.",
+    "Compare FlashAttention-style tiled softmax against split-K decode attention when sequence length is short and batch size is small.",
+    "Explain how chunked prefill interacts with continuous batching to bound inter-token latency while keeping tensor cores busy."
+  ]
+}
