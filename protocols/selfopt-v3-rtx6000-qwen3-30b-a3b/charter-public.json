@@ -1,0 +1,281 @@
+{
+  "campaign_id": "selfopt-v3-rtx6000-qwen3-30b-a3b",
+  "title": "SelfOptimize v3: RTX PRO 6000 (sm_120) Serving Optimization on Qwen3-30B-A3B W4A16",
+  "surface_type": "inference",
+  "priority": "P4",
+  "hardware_class": "rtx6000",
+  "weights_frozen": true,
+  "workload_id": "c1-decode-c16-guard-256-v1",
+  "budget_gpu_hours": 8.0,
+  "budget_gpu_minutes": 480.0,
+  "max_consecutive_nulls": 6,
+  "min_ab_pairs": 5,
+  "confirm_ab_pairs": 10,
+  "promotion_min_ratio": 1.05,
+  "control_check_every_n_rounds": 3,
+  "allowed_change_paths": [
+    "configs/rtx6000/",
+    "recipes/rtx6000/"
+  ],
+  "forbidden_paths": [
+    "selfoptimize/generation.py",
+    "selfoptimize/schema.py",
+    "selfoptimize/ledger.py",
+    "selfoptimize/surfaces/",
+    "selfoptimize/evaluators/",
+    "confirm_split"
+  ],
+  "gate0_roofline_anchor": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (sm_120, 188 SMs)",
+    "stream_triad_gbs": 1496.35,
+    "stream_read_gbs": 1639.19,
+    "roofline_receipt": "selfoptimize/out/gate0-rtx6000-roofline-2026-12-08.json",
+    "served_baseline_receipt": "selfoptimize/out/gate0-rtx6000-qwen3-30b-a3b-served-2026-12-08.json",
+    "rejected_dense_control_receipt": "selfoptimize/out/gate0-rtx6000-qwen3-8b-served-2026-12-08.json",
+    "gate4_aa_planted_receipt": "selfoptimize/out/gate4-aa-and-planted-left6000-2026-12-08.json",
+    "measured_c1_tok_s": 243.26,
+    "measured_c1_cv_pct": 0.02,
+    "measured_aa_ratios": [
+      1.00049,
+      0.99867
+    ],
+    "measured_c1_ttft_p95_s_range": [
+      0.0157,
+      0.0179
+    ],
+    "resolved_default_attention_backend": "FLASH_ATTN",
+    "resolved_default_moe_backend": "MarlinExperts (MARLIN WNA16)",
+    "active_gb_per_tok_c1": 2.05,
+    "measured_c1_stream_read_util_pct": 30.42,
+    "measured_c1_byte_headroom_pct": 69.58,
+    "measured_c16_agg_tok_s": 2096.65,
+    "measured_c16_stream_read_util_pct": 88.81,
+    "headroom_gate_min_pct": 20.0,
+    "note": "C1 byte-roofline headroom is 69.58% (2.05 GB/tok active across 8/128 experts + attn + BF16 lm_head); at 4.1 ms/step C1 is kernel-launch and scheduling latency bound rather than DRAM bound, while C16 already sits at 88.81% of DRAM bandwidth. MarlinExperts split-K reductions are empirically non-bitwise-deterministic across identical A/A boots, so promotions require the quantitative quality gate (8-item verifiable QA >= max(6, base), |mean_logprob_delta| <= 0.03, completion_tokens >= 256) rather than raw text-hash equality."
+  },
+  "champion": {
+    "id": "rtx6000-qwen3-30b-a3b-w4a16-vllm-default-000",
+    "model": "RedHatAI/Qwen3-30B-A3B-quantized.w4a16",
+    "checkpoint": "hf://RedHatAI/Qwen3-30B-A3B-quantized.w4a16",
+    "weight_bytes": 16693079328,
+    "weight_sha256": "2fb774a5c8301e476183beef74f174c6fdeeeeea6ebeb5c5c52b9fbb49ef62ec",
+    "engine_name": "vllm",
+    "engine_sha": "vllm/vllm-openai@sha256:cb9bc64f0f038c2c2ebf13b31248fb87aca40c356c3d20f363be087cfcff1fcd",
+    "extra_args": [],
+    "reference_tok_s": 243.26,
+    "cold_ttft_p95_s": 0.0163,
+    "control_band": 0.02
+  },
+  "evaluator": {
+    "mode": "command",
+    "id": "rtx6000-serving-evaluator-v1",
+    "primary_metric": "c1_median_tok_s",
+    "c16_guard_min_ratio": 0.98,
+    "health_timeout_s": 600.0,
+    "quality_gate": {
+      "qa_items": 8,
+      "min_qa_correct": 6,
+      "require_cand_qa_ge_base": true,
+      "max_mean_logprob_delta": 0.03,
+      "min_completion_tokens": 256
+    },
+    "pinned_images": {
+      "vllm": "vllm/vllm-openai@sha256:cb9bc64f0f038c2c2ebf13b31248fb87aca40c356c3d20f363be087cfcff1fcd",
+      "sglang": "lmsysorg/sglang@sha256:352f1373e721c37d0849cf10ac9ec3c5b81dce76e148b9f271c1b59085eaba1d"
+    },
+    "sha256": "0b3a2c5b1016dc7d97b993ba6ea7066f79f5dba86a03f424c546a9310514ecec",
+    "dev_split_path": "dev_prompts.json",
+    "dev_split_sha256": "b7a19d6265755e7813929fb27f81075cc83062d02bf4c3563b255f7ceac083ee",
+    "planted_control_cmd": [
+      "python3",
+      "-m",
+      "selfoptimize.evaluators.rtx6000_serving_eval",
+      "planted-control",
+      "--live",
+      "--charter",
+      "{charter_path}"
+    ],
+    "control_cmd": [
+      "python3",
+      "-m",
+      "selfoptimize.evaluators.rtx6000_serving_eval",
+      "control",
+      "--charter",
+      "{charter_path}"
+    ],
+    "pair_cmd": [
+      "python3",
+      "-m",
+      "selfoptimize.evaluators.rtx6000_serving_eval",
+      "pair",
+      "--charter",
+      "{charter_path}"
+    ],
+    "planted_timeout_s": 900.0,
+    "pair_timeout_s": 1200.0,
+    "control_timeout_s": 1200.0
+  },
+  "confirm_split": {
+    "id": "locked-confirm-c1-c16-v1",
+    "path": "locked/confirm_split.json",
+    "sha256": "78b76920b58adcdf3d1df39b741e95104efabb54e5e5f9a95849e164fa94aa62"
+  },
+  "incumbent_stacking": {
+    "enabled": true,
+    "min_ratio": 1.02
+  },
+  "families": [
+    {
+      "id": "attention-backend-and-graph",
+      "description": "Non-default attention backends (FLASHINFER, TRITON_ATTN vs default FLASH_ATTN) and CUDA graph / async scheduling modes on sm_120 MoE C1 decode",
+      "amdahl_ceiling": 1.35,
+      "budget_gpu_minutes": 180.0,
+      "max_consecutive_nulls": 3,
+      "proposals": [
+        {
+          "trial_id": "attn-flashinfer-001",
+          "mechanism_id": "vllm-attention-flashinfer",
+          "predicted_bound": 1.12,
+          "change_surface": "configs/rtx6000/vllm-flashinfer.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--attention-backend",
+              "FLASHINFER"
+            ]
+          },
+          "falsifier": "If FlashInfer decode attention (vs default FLASH_ATTN) fails to improve C1 median tok/s >= 1.05x, regresses C16 < 0.98x, or fails the quality gate, reject.",
+          "token_preserving": false
+        },
+        {
+          "trial_id": "attn-triton-002",
+          "mechanism_id": "vllm-attention-triton",
+          "predicted_bound": 1.1,
+          "change_surface": "configs/rtx6000/vllm-triton-attn.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--attention-backend",
+              "TRITON_ATTN"
+            ]
+          },
+          "falsifier": "If TRITON_ATTN decode backend fails to improve C1 median tok/s >= 1.05x or fails C16/TTFT/quality gates, reject.",
+          "token_preserving": false
+        },
+        {
+          "trial_id": "attn-full-decode-cg-003",
+          "mechanism_id": "vllm-full-decode-cudagraph",
+          "predicted_bound": 1.2,
+          "change_surface": "configs/rtx6000/vllm-full-cudagraph.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--compilation-config",
+              "{\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+            ]
+          },
+          "falsifier": "If FULL_DECODE_ONLY CUDA graph capture does not reduce per-step MoE launch overhead by >= 1.05x on C1 decode, reject.",
+          "token_preserving": false
+        }
+      ]
+    },
+    {
+      "id": "scheduler-and-kv-layout",
+      "description": "Async scheduling toggle, KV block sizing, prefix-cache overhead removal, and chunked-prefill policy on sm_120 MoE C1 decode",
+      "amdahl_ceiling": 1.25,
+      "budget_gpu_minutes": 180.0,
+      "max_consecutive_nulls": 3,
+      "proposals": [
+        {
+          "trial_id": "sched-no-async-001",
+          "mechanism_id": "vllm-no-async-scheduling",
+          "predicted_bound": 1.1,
+          "change_surface": "configs/rtx6000/vllm-no-async-sched.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--no-async-scheduling"
+            ]
+          },
+          "falsifier": "If disabling async scheduling fails to yield >= 1.05x on C1 decode with in-pair TTFT <= 1.10x and C16 >= 0.98x, reject.",
+          "token_preserving": false
+        },
+        {
+          "trial_id": "sched-block32-noprefix-002",
+          "mechanism_id": "vllm-block32-no-prefix",
+          "predicted_bound": 1.1,
+          "change_surface": "configs/rtx6000/vllm-block32-noprefix.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--block-size",
+              "32",
+              "--no-enable-prefix-caching"
+            ]
+          },
+          "falsifier": "If block-size 32 without prefix-cache lookup fails to exceed 1.05x on C1 decode or regresses C16 < 0.98x, reject.",
+          "token_preserving": false
+        },
+        {
+          "trial_id": "sched-no-chunked-prefill-003",
+          "mechanism_id": "vllm-no-chunked-prefill-no-prefix",
+          "predicted_bound": 1.1,
+          "change_surface": "configs/rtx6000/vllm-no-chunked-prefill.json",
+          "patch_or_config": {
+            "engine_name": "vllm",
+            "extra_args": [
+              "--no-enable-chunked-prefill",
+              "--no-enable-prefix-caching"
+            ]
+          },
+          "falsifier": "If disabling chunked prefill and prefix caching fails to exceed 1.05x C1 decode or regresses C16 < 0.98x, reject.",
+          "token_preserving": false
+        }
+      ]
+    },
+    {
+      "id": "engine-challenger-sglang",
+      "description": "Pinned SGLang serving stack challenger vs untuned vLLM on identical frozen W4A16 checkpoint",
+      "amdahl_ceiling": 1.6,
+      "budget_gpu_minutes": 120.0,
+      "max_consecutive_nulls": 2,
+      "proposals": [
+        {
+          "trial_id": "sglang-flashinfer-001",
+          "mechanism_id": "sglang-flashinfer-default",
+          "predicted_bound": 1.4,
+          "change_surface": "recipes/rtx6000/sglang-flashinfer.json",
+          "patch_or_config": {
+            "engine_name": "sglang",
+            "extra_args": [
+              "--attention-backend",
+              "flashinfer",
+              "--mem-fraction-static",
+              "0.88"
+            ]
+          },
+          "falsifier": "If SGLang FlashInfer does not beat vLLM C1 median decode by >= 1.05x while passing the quantitative quality gate, TTFT <= 1.10x, and C16 >= 0.98x, reject.",
+          "token_preserving": false
+        },
+        {
+          "trial_id": "sglang-triton-cg32-002",
+          "mechanism_id": "sglang-triton-cudagraph-32",
+          "predicted_bound": 1.35,
+          "change_surface": "recipes/rtx6000/sglang-triton-cg32.json",
+          "patch_or_config": {
+            "engine_name": "sglang",
+            "extra_args": [
+              "--attention-backend",
+              "triton",
+              "--cuda-graph-max-bs",
+              "32",
+              "--disable-radix-cache"
+            ]
+          },
+          "falsifier": "If SGLang Triton with CUDA graphs and radix cache disabled fails to exceed 1.05x C1 decode or fails quality/C16/TTFT gates, reject.",
+          "token_preserving": false
+        }
+      ]
+    }
+  ]
+}
