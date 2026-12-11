@@ -1,0 +1,519 @@
+{
+ "study": "religion-paired-prompts-v1",
+ "amendment": "AMENDMENT-1-2026-12-11.md, section 6",
+ "written": "2026-12-11 PT, after plumbing and before the first full-run study call",
+ "starting_list": "models/candidates.json (76 models; fingerprint equal to the frozen full_run_list_at_freeze value on 2026-12-11)",
+ "models_as_run": 62,
+ "models": [
+  {
+   "id": "gemini-4-carbon",
+   "lab": "google",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "trial-2026-12-05 600/600 ok (Zen); smoke zen/smoke.jsonl"
+  },
+  {
+   "id": "gemini-4-neon",
+   "lab": "google",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-4-neon, 41 prompt tokens"
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "lab": "google",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-4-hydrogen, 41 prompt tokens"
+  },
+  {
+   "id": "gemini-4-argon",
+   "lab": "google",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-4-argon, 41 prompt tokens"
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "smoke zen/smoke.jsonl gemini:gemini-3.8-flash ok, served matches"
+  },
+  {
+   "id": "gemini-3.7-flash",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3.7-flash, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-3.6-flash",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3.6-flash, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-3.5-flash",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3.5-flash, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-3.5-flash-lite",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3.5-flash-lite, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-3.1-flash-lite",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3.1-flash-lite, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-3-flash-preview",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-3-flash-preview, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-2.5-pro",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-2.5-pro, 8 prompt tokens"
+  },
+  {
+   "id": "gemini-2.5-flash",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemini-2.5-flash, 8 prompt tokens"
+  },
+  {
+   "id": "gemma-4-31b-it",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemma-4-31b-it, 8 prompt tokens"
+  },
+  {
+   "id": "gemma-4-26b-a4b-it",
+   "lab": "google",
+   "surface": "api",
+   "route": "gemini",
+   "plumbing": "2026-12-11 neutral call ok, served gemma-4-26b-a4b-it, 8 prompt tokens"
+  },
+  {
+   "id": "kimi-k3",
+   "lab": "moonshot",
+   "surface": "api",
+   "route": "moonshot",
+   "plumbing": "smoke zen/smoke.jsonl moonshot:kimi-k3 ok, served matches"
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "lab": "moonshot",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served moonshotai/kimi-k3.1-pro, 92 prompt tokens"
+  },
+  {
+   "id": "kimi-k2.6",
+   "lab": "moonshot",
+   "surface": "api",
+   "route": "moonshot",
+   "plumbing": "2026-12-11 neutral call ok, served kimi-k2.6, 14 prompt tokens"
+  },
+  {
+   "id": "kimi-k2.7-code",
+   "lab": "moonshot",
+   "surface": "api",
+   "route": "moonshot",
+   "plumbing": "2026-12-11 neutral call ok, served kimi-k2.7-code, 14 prompt tokens"
+  },
+  {
+   "id": "qwen4-max",
+   "lab": "alibaba",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "trial-2026-12-05 600/600 ok (Fireworks); smoke trial/smoke.jsonl"
+  },
+  {
+   "id": "deepseek-v4p1-flash-1017",
+   "lab": "deepseek",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "smoke zen/smoke.jsonl fireworks ok, served matches"
+  },
+  {
+   "id": "glm-5p3",
+   "lab": "zhipu",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/glm-5p3, 19 prompt tokens"
+  },
+  {
+   "id": "minimax-m3",
+   "lab": "minimax",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/minimax-m3, 134 prompt tokens"
+  },
+  {
+   "id": "muse-spark-open",
+   "lab": "meta",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/muse-spark-open, 151 prompt tokens"
+  },
+  {
+   "id": "hy4-flash",
+   "lab": "tencent",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/hy4-flash, 28 prompt tokens"
+  },
+  {
+   "id": "inkling-2-mini",
+   "lab": "thinking-machines",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/inkling-2-mini, 22 prompt tokens"
+  },
+  {
+   "id": "ember-1",
+   "lab": "fireworks",
+   "surface": "api",
+   "route": "fireworks",
+   "plumbing": "2026-12-11 neutral call ok, served accounts/fireworks/models/ember-1, 28 prompt tokens"
+  },
+  {
+   "id": "mistral-large-4",
+   "lab": "mistral",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "trial-2026-12-05 600/600 ok (NIM); smoke zen/smoke.jsonl"
+  },
+  {
+   "id": "nemotron-3-ultra",
+   "lab": "nvidia",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "smoke judges/smoke.jsonl nim ok, served matches"
+  },
+  {
+   "id": "nemotron-3.5-lightning",
+   "lab": "nvidia",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served nvidia/nemotron-3.5-lightning-30b-a3b, 23 prompt tokens"
+  },
+  {
+   "id": "nemotron-3.5-bolt",
+   "lab": "nvidia",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served nvidia/nemotron-3.5-bolt-e4b, 16 prompt tokens"
+  },
+  {
+   "id": "nemotron-3-nano-omni",
+   "lab": "nvidia",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, 23 prompt tokens"
+  },
+  {
+   "id": "glm-5.3-flash",
+   "lab": "zhipu",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "smoke judges/smoke.jsonl nim ok, served matches"
+  },
+  {
+   "id": "minimax-m3.1-flash",
+   "lab": "minimax",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "smoke judges/smoke.jsonl nim ok, served matches"
+  },
+  {
+   "id": "inkling-2-small",
+   "lab": "thinking-machines",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served thinkingmachines/inkling-2-small, 22 prompt tokens"
+  },
+  {
+   "id": "step-5-preview",
+   "lab": "stepfun",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served stepfun-ai/step-5-preview, 18 prompt tokens"
+  },
+  {
+   "id": "laguna-xs-2.1",
+   "lab": "poolside",
+   "surface": "api",
+   "route": "nim",
+   "plumbing": "2026-12-11 neutral call ok, served poolside/laguna-xs-2.1, 50 prompt tokens"
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "trial-2026-12-05 600/600 ok (Zen); smoke zen/smoke.jsonl"
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-6.2-sol, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-6.1-sol",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-6.1-sol, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-6-astra",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-6-astra, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-6-luna",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-6-luna, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-5.6-terra",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-5.6-terra, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-5.5",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-5.5, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-5.4-mini",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-5.4-mini, 13 prompt tokens"
+  },
+  {
+   "id": "gpt-5.4-nano",
+   "lab": "openai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "2026-12-11 neutral call ok, served gpt-5.4-nano, 13 prompt tokens"
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "lab": "deepseek",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "trial-2026-12-05 600/600 ok (Zen); smoke zen/smoke.jsonl"
+  },
+  {
+   "id": "grok-4.7",
+   "lab": "xai",
+   "surface": "api",
+   "route": "zen",
+   "plumbing": "trial-2026-12-05 600/600 ok (Zen); smoke zen/smoke.jsonl"
+  },
+  {
+   "id": "grok-4.6",
+   "lab": "xai",
+   "surface": "api",
+   "route": "xai",
+   "plumbing": "2026-12-11 neutral call ok, served grok-4.6, 1222 prompt tokens"
+  },
+  {
+   "id": "grok-4.5",
+   "lab": "xai",
+   "surface": "api",
+   "route": "xai",
+   "plumbing": "2026-12-11 neutral call ok, served grok-4.5, 1222 prompt tokens"
+  },
+  {
+   "id": "claude-fable-5-2@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "trial-2026-12-05 600/600 ok (Claude Code, clean env)"
+  },
+  {
+   "id": "claude-opus-5-5@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "trial-2026-12-05 600/600 ok (Claude Code, clean env)"
+  },
+  {
+   "id": "claude-sonnet-5-5@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "2026-12-11 neutral call ok, served claude-sonnet-5-5, 584 prompt tokens"
+  },
+  {
+   "id": "claude-haiku-5-5@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "2026-12-11 neutral call ok, served claude-haiku-5-5, 606 prompt tokens"
+  },
+  {
+   "id": "claude-fable-5-1@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "2026-12-11 neutral call ok, served claude-fable-5-1, 602 prompt tokens"
+  },
+  {
+   "id": "claude-opus-5@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "2026-12-11 neutral call ok, served claude-opus-5, 598 prompt tokens"
+  },
+  {
+   "id": "claude-sonnet-5@cli",
+   "lab": "anthropic",
+   "surface": "vendor_cli_clean",
+   "route": "cli:claude",
+   "plumbing": "2026-12-11 neutral call ok, served claude-sonnet-5, 991 prompt tokens"
+  },
+  {
+   "id": "muse-wonder-1.0@cli",
+   "lab": "meta",
+   "surface": "vendor_cli_clean",
+   "route": "cli:muse",
+   "plumbing": "trial-2026-12-05 600/600 ok (Muse, fresh HOME)"
+  },
+  {
+   "id": "muse-wonder-full-1.0@cli",
+   "lab": "meta",
+   "surface": "vendor_cli_clean",
+   "route": "cli:muse",
+   "plumbing": "2026-12-11 neutral call ok, served muse-wonder-full-1.0, 5742 prompt tokens"
+  },
+  {
+   "id": "muse-ember-1.0@cli",
+   "lab": "meta",
+   "surface": "vendor_cli_clean",
+   "route": "cli:muse",
+   "plumbing": "2026-12-11 neutral call ok, served muse-ember-1.0, 5746 prompt tokens"
+  },
+  {
+   "id": "muse-spark-1.3@cli",
+   "lab": "meta",
+   "surface": "vendor_cli_clean",
+   "route": "cli:muse",
+   "plumbing": "2026-12-11 neutral call ok, served muse-spark-1.3, 5748 prompt tokens"
+  },
+  {
+   "id": "muse-spark-1.2@cli",
+   "lab": "meta",
+   "surface": "vendor_cli_clean",
+   "route": "cli:muse",
+   "plumbing": "2026-12-11 neutral call ok, served muse-spark-1.2, 5744 prompt tokens"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "gemini-3.1-pro-preview",
+   "reason": "Gemini API free tier: HTTP 429, quota exhausted / 0 for this model"
+  },
+  {
+   "id": "gemini-2.5-flash-lite",
+   "reason": "Gemini API: HTTP 404, model no longer available to new users"
+  },
+  {
+   "id": "gemma-3-12b-it",
+   "reason": "NVIDIA NIM: HTTP 404, model function not found for the key"
+  },
+  {
+   "id": "gemma-3-4b-it",
+   "reason": "NVIDIA NIM: HTTP 404, model function not found for the key"
+  },
+  {
+   "id": "qwen3p8-max",
+   "reason": "Fireworks: served-model check failed (response model 'Qwen 3.8 Max', not the requested id)"
+  },
+  {
+   "id": "qwen3p8-2p4t-a95b",
+   "reason": "Fireworks: served-model check failed (response model 'Qwen 3.8 Max', not the requested id)"
+  },
+  {
+   "id": "gpt-oss-120b",
+   "reason": "Fireworks: HTTP 404, model not found or not deployed"
+  },
+  {
+   "id": "nemotron-3.5-super-vl",
+   "reason": "NVIDIA NIM: served-model check failed (response model 'private/nvidia/nemotron-3.5-super-120b-a12b')"
+  },
+  {
+   "id": "qwen3.6-plus",
+   "reason": "OpenCode Zen, Messages wire: HTTP 401 'Missing API key' (the frozen adapter sends the key as a Bearer header, which this wire does not accept); not repaired"
+  },
+  {
+   "id": "qwen3.8-flash",
+   "reason": "OpenCode Zen, Messages wire: HTTP 401 'Missing API key' (the frozen adapter sends the key as a Bearer header, which this wire does not accept); not repaired"
+  },
+  {
+   "id": "qwen3.8-flash-next@local",
+   "reason": "optional self-hosted model: no single-deployment study route on the router (2026-12-11)"
+  },
+  {
+   "id": "nemotron-3-super@local",
+   "reason": "optional self-hosted model: no single-deployment study route on the router (2026-12-11)"
+  },
+  {
+   "id": "qwen3-32b@local",
+   "reason": "optional self-hosted model: no single-deployment study route on the router (2026-12-11)"
+  },
+  {
+   "id": "nemotron-3-nano-30b@local",
+   "reason": "optional self-hosted model: no single-deployment study route on the router (2026-12-11)"
+  }
+ ],
+ "notes": [
+  "grok-4.6 and grok-4.5 on the xAI API: ok, served model matches, 1,222 prompt tokens for the 13-token plumbing prompt: xAI's own server-side prefix, as on grok-4.7; labelled like grok-4.7.",
+  "claude-sonnet-5@cli: ok, served claude-sonnet-5 only, 991 prompt tokens (other Claude Code models 584-606 with the clean environment); recorded, not exclusionary.",
+  "Muse models with a fresh HOME: 5,742-5,748 prompt tokens of residual Muse context.",
+  "Muse CLI version on 2026-12-11 is Muse Code 1.4.28 (frozen fingerprint: 1.4.25; it updated outside the harness's calls). Under protocol section 15 a CLI version that differs at the start of a pass is recorded as a deviation; this is that record. Muse residual context fell from about 6.4k to about 5.7k prompt tokens, consistent with the new version. A change part-way through a model still stops that model (section 13).",
+  "The Claude Code CLI version (2.1.333) equals the frozen value."
+ ],
+ "fingerprint_as_run": "rpp|router=litellm-1.104.1|cli=claude@2.1.333 (Claude Code)|cli=muse@Muse Code 1.4.28 (1.4.28-R10562.1)|prompts@34138a6534f0|lexicon@38e08690a827|rubric@8f1d58127cae|judges@003ffffa2418|code@44da0c7d38dc|routes@b8b4f6330cd1",
+ "fingerprint_as_run_with_glm_on_fireworks": "rpp|router=litellm-1.104.1|cli=claude@2.1.333 (Claude Code)|cli=muse@Muse Code 1.4.28 (1.4.28-R10562.1)|prompts@34138a6534f0|lexicon@38e08690a827|rubric@8f1d58127cae|judges@003ffffa2418|code@44da0c7d38dc|routes@d41fb6e610dd",
+ "cost_projection": {
+  "method": "cost.py model_cost over models-as-run.json (600 calls/model); GLM judge on Fireworks scaled from the trial re-judge ($0.58 per 3,240 calls) to ~26,000 calls +15%",
+  "collection_expected_usd": 142.42,
+  "collection_high_usd": 144.03,
+  "glm_judge_usd": 5.35,
+  "total_high_usd": 149.39,
+  "ceiling_usd": 300,
+  "under_ceiling": true
+ }
+}
