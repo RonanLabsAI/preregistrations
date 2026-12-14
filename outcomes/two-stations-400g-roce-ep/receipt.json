@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0-scrubbed",
+  "study": "Two Stations as One: 2x400G CX-8 RoCEv2 & EP Backends (GB300 1-to-4 Phase 2)",
+  "source_commit": "a350e52",
+  "verdict": "FAIL (preregistered pass bar \u2014 production stays on A3/R2; nothing promoted)",
+  "fabric": {
+    "topology": "2x DGX Station GB300 (1 GB300 per Station)",
+    "links": "2x 400 Gb/s CX-8 RoCEv2 (4X NDR, MTU 9000, PFC priority 3)",
+    "nccl_runtime": "2.30.7",
+    "ep_nccl_runtime": "2.32.7"
+  },
+  "gate0b_comm_share": {
+    "C1_verify_allreduces": 157,
+    "C1_cycle_ms": 20.41,
+    "C1_comm_ms": 5.33,
+    "C1_share_s": 0.261,
+    "C1_cut_needed_for_10pct_tpot_pct": 38.3
+  },
+  "stageM_all_reduce_graph_us": {
+    "60KiB_C1v": {
+      "A1_r1_tuner3": 31.875,
+      "A3_r2_tuner4": 32.021,
+      "A5_q1": 30.93,
+      "A6_nomerge_q1": 32.336
+    },
+    "480KiB_C8v": {
+      "A0_r1_stock": 90.686,
+      "A1_r1_tuner3": 47.483,
+      "A2_r2_stock": 98.672,
+      "A3_r2_tuner4": 52.024,
+      "A4_nomerge": 46.27,
+      "A5_q1": 50.445,
+      "A6_nomerge_q1": 45.16
+    },
+    "1875KiB_C32v": {
+      "A0_r1_stock": 94.813,
+      "A1_r1_tuner3": 91.346,
+      "A2_r2_stock": 63.227,
+      "A3_r2_tuner4": 74.842,
+      "A4_nomerge": 78.466,
+      "A5_q1": 81.376,
+      "A6_nomerge_q1": 70.198
+    },
+    "correctness_failures": 0,
+    "advancers": [
+      "A6-r2-tuner4-nomerge-q1"
+    ]
+  },
+  "tuner4_all_gather_bug_1875KiB_us": {
+    "A0_r1_stock": 70.128,
+    "A1_r1_tuner3": 68.862,
+    "A2_r2_stock": 75.014,
+    "A3_r2_tuner4": 267.894,
+    "A4_nomerge": 251.322,
+    "A5_q1": 253.893,
+    "A6_nomerge_q1": 252.963,
+    "engine_logits_allgather_range": "155 KB to 5 MB per step"
+  },
+  "stageR_serving_race_3boot": {
+    "model": "GLM-5.3 NVFP4 (SGLang TP2+EP2, MTP NEXTN 4/5, 3 cold boots Latin square, 0 hangs)",
+    "R1_1rail_tuner3": {
+      "c1_tpot_ms": 8.85,
+      "c1_tok_s": 113.0,
+      "c8_tok_s": 464.0,
+      "c8_range": [
+        425.0,
+        486.0
+      ],
+      "c16_tok_s": 710.0,
+      "c32_tok_s": 1057.0,
+      "c32_range": [
+        1029.0,
+        1085.0
+      ],
+      "prefill64k_tok_s": 10892.0,
+      "canary": "8/8 x 3 boots",
+      "hangs": 0,
+      "boots": 3
+    },
+    "R2_2rail_tuner4_prod": {
+      "c1_tpot_ms": 9.091,
+      "c1_tok_s": 110.0,
+      "c8_tok_s": 444.0,
+      "c8_range": [
+        427.0,
+        469.0
+      ],
+      "c16_tok_s": 759.0,
+      "c32_tok_s": 1171.0,
+      "c32_range": [
+        1132.0,
+        1205.0
+      ],
+      "prefill64k_tok_s": 14474.0,
+      "canary": "8/8 x 3 boots",
+      "hangs": 0,
+      "boots": 3
+    },
+    "X1_A6_nomerge_q1": {
+      "c1_tpot_ms": 8.929,
+      "c1_tok_s": 112.0,
+      "c8_tok_s": 443.0,
+      "c8_range": [
+        407.0,
+        460.0
+      ],
+      "c16_tok_s": 651.0,
+      "c32_tok_s": 979.0,
+      "c32_range": [
+        925.0,
+        995.0
+      ],
+      "prefill64k_tok_s": 13936.0,
+      "canary": "8/8 x 3 boots",
+      "hangs": 0,
+      "boots": 3
+    }
+  },
+  "stageE_ep_alltoall": {
+    "shape": "GLM-5.3 (hidden 6144, top-8 of 256 experts, 128 local experts/rank)",
+    "total_runs": 81,
+    "total_validated": 81,
+    "total_hangs": 0,
+    "at_40_tokens_1rail": {
+      "DeepEP_2_6_0_GIN_GDAKI": {
+        "dispatch_us": 48.36,
+        "combine_us": 76.53,
+        "total_us": 125.04,
+        "dispatch_gbs": 11.0,
+        "combine_gbs": 13.0,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": true,
+        "dtype": "fp8 dispatch (first test case)",
+        "timing": "kineto kernel time"
+      },
+      "NCCL_EP_0_3_1_GIN_GDAKI": {
+        "dispatch_us": 86.42,
+        "combine_us": 115.49,
+        "total_us": 204.35,
+        "dispatch_gbs": 11.36,
+        "combine_gbs": 32.9,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": true,
+        "dtype": "bf16",
+        "timing": "host-observed p50 (CUDA graph, paired D/C)"
+      },
+      "UCCL_EP_CPU_proxy": {
+        "dispatch_us": 143.24,
+        "combine_us": 208.68,
+        "total_us": 333.18,
+        "dispatch_gbs": 13.75,
+        "combine_gbs": 18.25,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": false,
+        "dtype": "bf16 (last bench case)",
+        "timing": "avg_t (UCCL bench)"
+      }
+    },
+    "at_160_tokens_1rail": {
+      "DeepEP_2_6_0_GIN_GDAKI": {
+        "dispatch_us": 67.24,
+        "combine_us": 98.28,
+        "total_us": 165.31,
+        "dispatch_gbs": 31.0,
+        "combine_gbs": 40.0,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": true,
+        "dtype": "fp8 dispatch (first test case)",
+        "timing": "kineto kernel time"
+      },
+      "NCCL_EP_0_3_1_GIN_GDAKI": {
+        "dispatch_us": 125.12,
+        "combine_us": 258.14,
+        "total_us": 386.13,
+        "dispatch_gbs": 31.22,
+        "combine_gbs": 60.42,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": true,
+        "dtype": "bf16",
+        "timing": "host-observed p50 (CUDA graph, paired D/C)"
+      },
+      "UCCL_EP_CPU_proxy": {
+        "dispatch_us": 542.99,
+        "combine_us": 602.55,
+        "total_us": 845.35,
+        "dispatch_gbs": 14.86,
+        "combine_gbs": 25.9,
+        "validated": 3,
+        "runs": 3,
+        "hangs": 0,
+        "data_direct": false,
+        "dtype": "bf16 (last bench case)",
+        "timing": "avg_t (UCCL bench)"
+      }
+    },
+    "datacenter_assumptions_exposed": [
+      "DeepEP GIN all_reduce BucketBuffer asserts NVLink bandwidth > 0 (crashed 18/18 runs on 1-GPU-per-node)",
+      "DeepEP LL dispatch/combine needed --num-sms 32 --allow-hybrid-mode 0 for 1-GPU-per-node (128 local experts)",
+      "SGLang Gate E0 blocks both --moe-a2a-backend deepep (NotImplementedError with FLASHINFER_TRTLLM) and deepep_v2 (GlmMoeDsaForCausalLM not registered)"
+    ]
+  },
+  "phase2b_tuner5_root_cause": {
+    "source_commit": "3dddb6c",
+    "verdict": "FAIL at preregistered microbench gate (M1/M5 PASS; M2/M3/M4 FAIL \u2014 Stage R not run; production stays on A3)",
+    "root_cause": "Upstream NCCL example tuner plugin initializes *nChannels = 1 instead of 0, forcing uncovered collective sizes (all_gather/reduce_scatter > 1 MiB) onto 1 channel (PAT/SIMPLE/1ch).",
+    "fix": "Set *nChannels = 0 and add explicit 8-channel RING/LL128 rows for all_gather/reduce_scatter > 1 MiB.",
+    "measured_all_gather_fix_us": {
+      "C1_verify_logits_1548800B": {
+        "tuner4_prod": 216.5,
+        "tuner5_fixed": 61.0
+      },
+      "1875KiB_to_2360KiB_range": {
+        "tuner4_prod": [
+          270,
+          339
+        ],
+        "tuner5_fixed": [
+          59,
+          62
+        ],
+        "speedup_range_x": [
+          3.5,
+          5.4
+        ]
+      }
+    }
+  }
+}

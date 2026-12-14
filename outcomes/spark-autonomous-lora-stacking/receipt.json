@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0-scrubbed",
+  "status": "promoted-locked-test-sealed",
+  "source_commit": "274fc9d",
+  "campaign": "Autonomous 2-Layer LoRA Stacking on DGX Spark",
+  "hardware": "1x DGX Spark (GB10)",
+  "base_model": "Qwen/Qwen3-1.7B-Base",
+  "task": "FAA METAR / TAF / NOTAM text -> strict JSON",
+  "charter_sha256": "e17352c9f13c335a8100b2bab3e63c043792589d7ba5b34c7389f6b53205fbf1",
+  "closed_at_pt": "2026-12-10T05:46:09-08:00",
+  "verdict": "PROMOTED",
+  "overrides": {
+    "adam_beta2": 0.95,
+    "learning_rate": 0.0005,
+    "lora_rank": 32
+  },
+  "stack_lineage": [
+    {
+      "seq": 1,
+      "trial_id": "c2b-opt-beta2-095-lr5e-4",
+      "family_id": "optimizer-schedule",
+      "parent_trial": "champion",
+      "step_ratio": 1.0821836503774003,
+      "cumulative_ratio": 1.0821836503774003
+    },
+    {
+      "seq": 2,
+      "trial_id": "c2b-lc-rank32",
+      "family_id": "lora-capacity",
+      "parent_trial": "c2b-opt-beta2-095-lr5e-4",
+      "step_ratio": 1.0207329422035438,
+      "cumulative_ratio": 1.104620501454295
+    }
+  ],
+  "dev_trials": [
+    {
+      "trial_id": "c2b-opt-beta2-095-lr5e-4",
+      "family_id": "optimizer-schedule",
+      "mechanism_id": "optimizer-schedule:beta2-095-lr5e-4",
+      "disposition": "incumbent-accepted",
+      "incumbent_promoted": false,
+      "observed_ratio": 1.0821836503774003,
+      "ci95_lower": 1.0584782967692605,
+      "ci95_upper": 1.1064199017766445,
+      "poison_reasons": []
+    },
+    {
+      "trial_id": "c2b-bp-accum2",
+      "family_id": "batching-packing",
+      "mechanism_id": "batching-packing:accum2",
+      "disposition": "not-promoted",
+      "incumbent_promoted": false,
+      "observed_ratio": 1.025026771801389,
+      "ci95_lower": 0.9880308549611936,
+      "ci95_upper": 1.0634079671032577,
+      "poison_reasons": []
+    },
+    {
+      "trial_id": "c2b-lc-rank64-alpha1x",
+      "family_id": "lora-capacity",
+      "mechanism_id": "lora-capacity:rank64-alpha1x",
+      "disposition": "not-promoted",
+      "incumbent_promoted": false,
+      "observed_ratio": 1.0184841871914796,
+      "ci95_lower": 0.9994560236803757,
+      "ci95_upper": 1.0378746187744414,
+      "poison_reasons": []
+    },
+    {
+      "trial_id": "c2b-lc-rank32",
+      "family_id": "lora-capacity",
+      "mechanism_id": "lora-capacity:rank32",
+      "disposition": "incumbent-accepted",
+      "incumbent_promoted": false,
+      "observed_ratio": 1.0207329422035438,
+      "ci95_lower": 1.0094568778970998,
+      "ci95_upper": 1.0321349649625253,
+      "poison_reasons": []
+    },
+    {
+      "trial_id": "c2b-cx-rank64-alpha2x",
+      "family_id": "literature-guided",
+      "mechanism_id": "literature:rank-stabilized-scaling",
+      "disposition": "not-promoted",
+      "incumbent_promoted": false,
+      "observed_ratio": 0.9992177775612401,
+      "ci95_lower": 0.9935558392190026,
+      "ci95_upper": 1.004911981373143,
+      "poison_reasons": []
+    },
+    {
+      "trial_id": "c2b-cx-lora-all-linear",
+      "family_id": "literature-guided",
+      "mechanism_id": "literature:lora-all-linear-layers",
+      "disposition": "not-promoted",
+      "incumbent_promoted": false,
+      "observed_ratio": 0.9963299043466061,
+      "ci95_lower": 0.9772417233938394,
+      "ci95_upper": 1.0157909292369198,
+      "poison_reasons": []
+    }
+  ],
+  "guardrails": {
+    "slots_run": 4,
+    "stop_reason": "all-search-families-saturated",
+    "dev_gpu_minutes": 215.22,
+    "dev_budget_gpu_minutes": 360.0,
+    "pi_close_gpu_minutes": 56.85,
+    "planted_controls_caught": 4,
+    "planted_controls_total": 4,
+    "live_champion_controls_ok": 5,
+    "live_champion_controls_total": 5,
+    "live_champion_drift_pct_range": [
+      0.08,
+      0.49
+    ],
+    "poisons_total": 0
+  },
+  "locked_test": {
+    "n_items": 1024,
+    "seeds": [
+      1000,
+      1001,
+      1002
+    ],
+    "mean_champion": 0.7651560949900794,
+    "mean_stack": 0.8452690972222222,
+    "mean_delta_pp": 8.011300223214286,
+    "per_seed": {
+      "1000": {
+        "champion": 0.7637300037202381,
+        "stack": 0.8444707961309523,
+        "delta_pp": 8.07407924107142,
+        "ratio": 1.1057190263802839,
+        "champion_exact_match": 0.21875,
+        "stack_exact_match": 0.427734375
+      },
+      "1001": {
+        "champion": 0.7575334821428571,
+        "stack": 0.8466796875,
+        "delta_pp": 8.91462053571429,
+        "ratio": 1.11767955801105,
+        "champion_exact_match": 0.2197265625,
+        "stack_exact_match": 0.439453125
+      },
+      "1002": {
+        "champion": 0.7742047991071428,
+        "stack": 0.8446568080357143,
+        "delta_pp": 7.045200892857151,
+        "ratio": 1.0909991891161368,
+        "champion_exact_match": 0.232421875,
+        "stack_exact_match": 0.4326171875
+      }
+    },
+    "runs": [
+      {
+        "seed": 1000,
+        "label": "champion",
+        "locked_score": 0.7637300037202381,
+        "exact_match": 0.21875,
+        "parse_rate": 0.9990234375,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 575.3248045993969,
+        "gpu_seconds": 569.7824310576543,
+        "train_seconds": 170.5625358200632,
+        "eval_seconds": 350.9726062230766,
+        "poison_reasons": []
+      },
+      {
+        "seed": 1000,
+        "label": "incumbent",
+        "locked_score": 0.8444707961309523,
+        "exact_match": 0.427734375,
+        "parse_rate": 1.0,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 578.0895211338066,
+        "gpu_seconds": 572.8000325178728,
+        "train_seconds": 173.87525116698816,
+        "eval_seconds": 350.7553762309253,
+        "poison_reasons": []
+      },
+      {
+        "seed": 1001,
+        "label": "champion",
+        "locked_score": 0.7575334821428571,
+        "exact_match": 0.2197265625,
+        "parse_rate": 1.0,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 566.2986401771195,
+        "gpu_seconds": 560.575737120118,
+        "train_seconds": 169.7935213940218,
+        "eval_seconds": 350.23199560679495,
+        "poison_reasons": []
+      },
+      {
+        "seed": 1001,
+        "label": "incumbent",
+        "locked_score": 0.8466796875,
+        "exact_match": 0.439453125,
+        "parse_rate": 1.0,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 578.9535235529765,
+        "gpu_seconds": 572.5162700139917,
+        "train_seconds": 170.17691764514893,
+        "eval_seconds": 350.42270346498117,
+        "poison_reasons": []
+      },
+      {
+        "seed": 1002,
+        "label": "champion",
+        "locked_score": 0.7742047991071428,
+        "exact_match": 0.232421875,
+        "parse_rate": 1.0,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 575.4442713637836,
+        "gpu_seconds": 569.4099728879519,
+        "train_seconds": 170.83641941612586,
+        "eval_seconds": 350.4048881828785,
+        "poison_reasons": []
+      },
+      {
+        "seed": 1002,
+        "label": "incumbent",
+        "locked_score": 0.8446568080357143,
+        "exact_match": 0.4326171875,
+        "parse_rate": 1.0,
+        "n_items": 1024,
+        "train_tokens": 163840,
+        "optimizer_steps": 12,
+        "retention_acc": 1.0,
+        "retention_base_acc": 1.0,
+        "retention_ok": true,
+        "wall_seconds": 571.2778798160143,
+        "gpu_seconds": 566.1776116569526,
+        "train_seconds": 173.4993575331755,
+        "eval_seconds": 350.4562163837254,
+        "poison_reasons": []
+      }
+    ],
+    "paired_geo_ratio": 1.1047453259545188,
+    "ci95_lower": 1.0720210821407485,
+    "ci95_upper": 1.1384685017398923,
+    "layer1_only_ablation_run": false,
+    "teardown_verified": true,
+    "locked_files_found": 0
+  }
+}
