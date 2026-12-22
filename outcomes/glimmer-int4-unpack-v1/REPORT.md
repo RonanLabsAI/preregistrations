@@ -22,7 +22,8 @@ thresholds. The gate did its job. The CSV ratio is inflated by which text each s
 ## Why CSV varied
 
 At temperature 0 the unchanged champion wrote nine different CSV replies across 60 timed requests.
-They needed from 171 to 218 verification rounds and ran at about 310 to 384 decode tok/s.
+They needed from 170 to 220 verification rounds and averaged about 310 to 384 decode tok/s,
+depending on the reply.
 Tokens per second therefore mixes kernel speed with which reply appeared.
 
 Server decode time per verification round separates the two. The protocol lists it as secondary and
@@ -35,9 +36,9 @@ descriptive, so it cannot change the verdict.
 | `b4` | prose | 15.32 | 13.73 | 0.896 (0.895–0.897) | 296.3 | 310.5 |
 | `b4` | CSV | 15.32 | 13.66 | 0.891 (0.886–0.897) | 189.9 | 210.2 |
 
-* **`a8` looks like a real gain of about 4.5%.** On the four replies that both builds wrote most
-  often, it was 4.4% to 4.9% faster in decode tok/s. That comparison was chosen after seeing the
-  data. It falls just short of the 5% bar.
+* **`a8` looks like a real gain of 4% to 5%**, just short of the 5% bar. Seven replies appeared at
+  least twice from both builds. On those, `a8` was 4.4% to 6.4% faster in decode tok/s, and six
+  of the seven were below 5%. That comparison was chosen after seeing the data.
 * **`b4` was about 10% faster per round but needed more rounds**, 5% more on prose and 11% more on
   CSV. Changing the arithmetic changed the text. Two prompts cannot tell worse draft acceptance
   from an unlucky reply.
